@@ -2901,6 +2901,10 @@ article h2[id] {
 		transition: opacity 0.6s ease, transform 0.6s ease;
 	}
 .hero .hero__cta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
 		transition-delay: 0.3s;
 	}
 .hero.is-typing .hero__intro,.hero.is-typing .hero__cta {

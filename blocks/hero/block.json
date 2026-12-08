@@ -30,6 +30,23 @@
 				"contact"
 			],
 			"default": "solid"
+		},
+		"ctaText2": {
+			"type": "string",
+			"default": ""
+		},
+		"ctaUrl2": {
+			"type": "string",
+			"default": ""
+		},
+		"ctaStyle2": {
+			"type": "string",
+			"enum": [
+				"solid",
+				"outline",
+				"contact"
+			],
+			"default": "outline"
 		}
 	},
 	"supports": {

@@ -12,6 +12,9 @@ $intro     = $attributes['intro'] ?? '';
 $cta_text  = $attributes['ctaText'] ?? '';
 $cta_url   = $attributes['ctaUrl'] ?? '';
 $cta_style = $attributes['ctaStyle'] ?? 'solid';
+$cta2_text  = $attributes['ctaText2'] ?? '';
+$cta2_url   = $attributes['ctaUrl2'] ?? '';
+$cta2_style = $attributes['ctaStyle2'] ?? 'outline';
 
 $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'hero' ) );
 // Decorative outlines of the logo's TC; hero.js fills a few at random, forever.
@@ -38,7 +41,7 @@ $row_lengths = array( 6, 7, 5, 7, 4, 6, 7, 5, 6, 4, 7, 5, 6, 7, 4, 6, 5, 7 );
 		<?php if ( $intro ) { ?>
 			<p class="hero__intro"><?php echo esc_html( $intro ); ?></p>
 		<?php } ?>
-		<?php $cta = cb_titch2026_button( $cta_text, $cta_url, $cta_style ); ?>
+		<?php $cta = cb_titch2026_button( $cta_text, $cta_url, $cta_style ) . cb_titch2026_button( $cta2_text, $cta2_url, $cta2_style ); ?>
 		<?php if ( $cta ) { ?>
 			<div class="hero__cta"><?php echo $cta; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></div>
 		<?php } ?>

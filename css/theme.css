@@ -3136,6 +3136,12 @@ article h2[id] {
 }
 
 /* --- src/blocks/spotlight.css --- */
+@property --spotlight-r {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+
 /* Navy panel: title and body left, a big list right that a cursor spotlight
    lights up (src/js/spotlight.js). The lit layer is a second copy of the list
    stacked on the base one, so the two must keep identical metrics. */
@@ -3180,7 +3186,13 @@ article h2[id] {
 		overflow: hidden;
 		cursor: none;
 		mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+		transition: --spotlight-r 0.4s cubic-bezier(0.2, 0.8, 0.3, 1);
+
+		/* The spotlight grows when the mouse enters and shrinks away when it leaves. */
 	}
+:is(.spotlight .spotlight__panel):hover {
+			--spotlight-r: 5.5rem;
+		}
 .spotlight .spotlight__layer {
 		position: absolute;
 		inset: 0;
@@ -3200,7 +3212,7 @@ article h2[id] {
 	}
 /* The mask stays put on the layer while the list slides inside it. */
 .spotlight .spotlight__lit {
-		--mask: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #000 15%, transparent 0);
+		--mask: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #000 var(--spotlight-r), transparent var(--spotlight-r));
 		color: var(--col-lime);
 		mask-image: var(--mask);
 		pointer-events: none;

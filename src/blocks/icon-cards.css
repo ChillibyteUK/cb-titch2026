@@ -66,3 +66,23 @@
 		text-wrap: pretty;
 	}
 }
+
+/* Staggered entrance: cards rise and fade in one after another once the block
+   is in view (scroll-animate.js adds .is-armed, then .is-inview). */
+@media (prefers-reduced-motion: no-preference) {
+	.icon-cards.is-armed:not(.is-inview) .icon-card {
+		opacity: 0;
+	}
+
+	.icon-cards.is-inview .icon-card {
+		animation: icon-cards-in 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+		animation-delay: calc(var(--i, 0) * 0.15s);
+	}
+}
+
+@keyframes icon-cards-in {
+	from {
+		opacity: 0;
+		transform: translateY(2rem);
+	}
+}

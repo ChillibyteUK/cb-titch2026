@@ -78,3 +78,28 @@
 		grid-template-columns: 5fr 6fr;
 	}
 }
+
+/* Entrance: a plain fade. Side by side (the two-column layout) the text and
+   button follow the title; stacked, everything fades in together
+   (scroll-animate.js adds .is-armed, then .is-inview). */
+@media (prefers-reduced-motion: no-preference) {
+	.title-text.is-armed:not(.is-inview) :is(.title-text__title, .title-text__body) {
+		opacity: 0;
+	}
+
+	.title-text.is-inview :is(.title-text__title, .title-text__body) {
+		animation: title-text-in 0.9s ease-out backwards;
+	}
+
+	@media (min-width: 992px) {
+		.title-text.is-inview .title-text__body {
+			animation-delay: 0.3s;
+		}
+	}
+}
+
+@keyframes title-text-in {
+	from {
+		opacity: 0;
+	}
+}

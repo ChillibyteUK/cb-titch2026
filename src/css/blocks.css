@@ -644,6 +644,26 @@
 	}
 }
 
+/* Staggered entrance: cards rise and fade in one after another once the block
+   is in view (scroll-animate.js adds .is-armed, then .is-inview). */
+@media (prefers-reduced-motion: no-preference) {
+	.icon-cards.is-armed:not(.is-inview) .icon-card {
+		opacity: 0;
+	}
+
+	.icon-cards.is-inview .icon-card {
+		animation: icon-cards-in 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+		animation-delay: calc(var(--i, 0) * 0.15s);
+	}
+}
+
+@keyframes icon-cards-in {
+	from {
+		opacity: 0;
+		transform: translateY(2rem);
+	}
+}
+
 /* --- src/blocks/image-accordion.css --- */
 /* Builds on .accordion (src/blocks/accordion.css). The animation is clipped by
    the section's left edge and pinned to its bottom; title and accordion sit to
@@ -773,12 +793,10 @@
 }
 
 /* --- src/blocks/service-index.css --- */
-/* White service cards in front of a navy strip that runs the full width of the
-   block behind them. Each card is one link. Icons are the animated SVGs from
+/* White service cards inside a full-width navy band. Each card is one link. Icons are the animated SVGs from
    img/animations/; they stay paused until the block is in view
    (scroll-animate.js). */
 .service-index {
-	position: relative;
 	padding-block: var(--space-6);
 
 	&.service-index--no-pt {
@@ -789,18 +807,10 @@
 		padding-bottom: 0;
 	}
 
-	/* The strip: the middle band of the block, edge to edge. */
-	&::before {
-		content: "";
-		position: absolute;
-		inset-inline: 0;
-		top: 25%;
-		bottom: 25%;
+	/* The band: full width, navy, with the cards sitting inside it. */
+	& .service-index__band {
+		padding-block: var(--space-6);
 		background-color: var(--col-navy);
-	}
-
-	& .container {
-		position: relative;
 	}
 
 	& .service-index__list {
@@ -826,13 +836,11 @@
 		border-radius: 1rem;
 		background-color: var(--col-white);
 		color: var(--col-navy);
-		box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--col-navy-dark) 20%, transparent);
-		transition: transform var(--transition), box-shadow var(--transition);
+		transition: transform var(--transition);
 
 		&:hover,
 		&:focus-within {
 			transform: translateY(-0.25rem);
-			box-shadow: 0 0.9rem 1.75rem color-mix(in srgb, var(--col-navy-dark) 30%, transparent);
 		}
 	}
 
@@ -886,6 +894,26 @@
 		&:focus-within {
 			transform: none;
 		}
+	}
+}
+
+/* Staggered entrance: cards rise and fade in one after another once the block
+   is in view (scroll-animate.js adds .is-armed, then .is-inview). */
+@media (prefers-reduced-motion: no-preference) {
+	.service-index.is-armed:not(.is-inview) .service-card {
+		opacity: 0;
+	}
+
+	.service-index.is-inview .service-card {
+		animation: service-index-in 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+		animation-delay: calc(var(--i, 0) * 0.15s);
+	}
+}
+
+@keyframes service-index-in {
+	from {
+		opacity: 0;
+		transform: translateY(2rem);
 	}
 }
 
@@ -1455,6 +1483,31 @@
 @media (min-width: 992px) {
 	.title-text .title-text__inner {
 		grid-template-columns: 5fr 6fr;
+	}
+}
+
+/* Entrance: a plain fade. Side by side (the two-column layout) the text and
+   button follow the title; stacked, everything fades in together
+   (scroll-animate.js adds .is-armed, then .is-inview). */
+@media (prefers-reduced-motion: no-preference) {
+	.title-text.is-armed:not(.is-inview) :is(.title-text__title, .title-text__body) {
+		opacity: 0;
+	}
+
+	.title-text.is-inview :is(.title-text__title, .title-text__body) {
+		animation: title-text-in 0.9s ease-out backwards;
+	}
+
+	@media (min-width: 992px) {
+		.title-text.is-inview .title-text__body {
+			animation-delay: 0.3s;
+		}
+	}
+}
+
+@keyframes title-text-in {
+	from {
+		opacity: 0;
 	}
 }
 

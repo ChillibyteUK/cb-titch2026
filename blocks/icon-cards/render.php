@@ -27,8 +27,8 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'icon-card
 <section <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() already escapes. ?>>
 	<div class="container">
 		<ul class="icon-cards__list">
-			<?php foreach ( $items as $item ) { ?>
-				<li class="icon-card">
+			<?php foreach ( array_values( $items ) as $i => $item ) { ?>
+				<li class="icon-card" style="--i: <?php echo (int) $i; ?>">
 					<?php
 					$icon = '';
 					if ( ! empty( $item['icon'] ) ) {

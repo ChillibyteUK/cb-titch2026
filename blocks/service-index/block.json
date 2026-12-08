@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb/service-index",
+	"title": "CB Service Index",
+	"category": "cb-titch2026",
+	"icon": "index-card",
+	"attributes": {
+		"paddingTop": {
+			"type": "boolean",
+			"default": true
+		},
+		"paddingBottom": {
+			"type": "boolean",
+			"default": true
+		},
+		"services": {
+			"type": "array",
+			"default": []
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": [
+			"full",
+			"wide"
+		],
+		"color": {
+			"background": true,
+			"text": true,
+			"link": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

@@ -5,8 +5,8 @@
  * here no-ops without GSAP and under prefers-reduced-motion.
  */
 export function initScrollAnimate() {
-	// Image accordion and cards: hold the CSS entrance until the block is in view.
-	const imageBlocks = document.querySelectorAll('.image-accordion, .cards');
+	// Image accordion, cards and service index: hold the CSS entrance until the block is in view.
+	const imageBlocks = document.querySelectorAll('.image-accordion, .cards, .service-index');
 	if (imageBlocks.length && 'IntersectionObserver' in window) {
 		const io = new IntersectionObserver((entries) => {
 			entries.forEach((entry) => {

@@ -3135,6 +3135,107 @@ article h2[id] {
 	animation-play-state: paused;
 }
 
+/* --- src/blocks/spotlight.css --- */
+/* Navy panel: title and body left, a big list right that a cursor spotlight
+   lights up (src/js/spotlight.js). The lit layer is a second copy of the list
+   stacked on the base one, so the two must keep identical metrics. */
+.spotlight {
+	position: relative;
+	overflow: hidden;
+	padding-block: var(--space-6);
+}
+.spotlight .spotlight__inner {
+		display: grid;
+		gap: var(--space-5);
+		align-items: start;
+	}
+@media (min-width: 992px) {
+.spotlight .spotlight__inner {
+			grid-template-columns: 5fr 7fr;
+			align-items: center;
+	}
+		}
+.spotlight .spotlight__copy {
+		position: relative;
+		z-index: 1;
+	}
+.spotlight .spotlight__title {
+		margin: 0 0 var(--space-3);
+		color: var(--col-pink-light); /* pink for text on navy: 4.6:1 */
+		text-wrap: balance;
+		font-size: var(--fs-h2);
+	}
+.spotlight .spotlight__body {
+		color: var(--col-cream);
+		font-size: var(--fs-lede);
+	}
+:is(.spotlight .spotlight__body) > :last-child {
+			margin-bottom: 0;
+		}
+.spotlight .spotlight__panel {
+		--spotlight-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
+		position: relative;
+		min-width: 0;
+		height: clamp(20rem, 55vh, 34rem);
+		overflow: hidden;
+		cursor: none;
+		mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+	}
+.spotlight .spotlight__layer {
+		position: absolute;
+		inset: 0;
+	}
+:is(.spotlight .spotlight__layer) ul {
+			margin: 0;
+			padding: 0;
+			font-size: var(--spotlight-size);
+			font-weight: var(--fw-600);
+			line-height: 1.08;
+			letter-spacing: -0.025em;
+			text-align: right;
+			list-style: none;
+		}
+.spotlight .spotlight__base {
+		color: rgb(255 255 255 / 0.1);
+	}
+/* The mask stays put on the layer while the list slides inside it. */
+.spotlight .spotlight__lit {
+		--mask: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #000 15%, transparent 0);
+		color: var(--col-lime);
+		mask-image: var(--mask);
+		pointer-events: none;
+	}
+
+/* Slow endless scroll: the list is output twice, so sliding by half loops
+   seamlessly. About four seconds per line. */
+@media (prefers-reduced-motion: no-preference) {
+	.spotlight .spotlight__layer ul {
+		animation: spotlight-scroll calc(var(--spotlight-lines) * 4s) linear infinite;
+	}
+}
+
+@keyframes spotlight-scroll {
+	to {
+		transform: translateY(-50%);
+	}
+}
+
+/* No cursor to follow on small screens: show the list outright. */
+@media (max-width: 991.98px) {
+		.spotlight .spotlight__panel {
+			height: clamp(16rem, 45vh, 24rem);
+			cursor: auto;
+		}
+
+		.spotlight .spotlight__base {
+			color: rgb(244 246 204 / 0.6);
+		}
+
+		.spotlight .spotlight__lit {
+			display: none;
+		}
+}
+
 /* --- src/blocks/stitch.css --- */
 /* Three circles left; title, content and button right; a dotted stitch drawn
    top to bottom behind them (see src/js/scroll-animate.js). */

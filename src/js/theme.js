@@ -5,6 +5,7 @@ import { initLenis } from './lenis-init';
 import { initHero } from './hero';
 import { initTabs } from './tabs';
 import { initCaseStudies } from './case-studies';
+import { initSpotlight } from './spotlight';
 import { initScrollAnimate } from './scroll-animate';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -15,5 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
 	initHero();
 	initTabs();
 	initCaseStudies();
+	initSpotlight();
 	initScrollAnimate();
 });

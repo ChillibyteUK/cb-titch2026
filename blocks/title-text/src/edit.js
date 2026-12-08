@@ -2,6 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
 import { TextControl, SelectControl } from '@wordpress/components';
 import SiteUrlInput from '../../_shared/SiteUrlInput';
+import SpacingControls from '../../_shared/SpacingControls';
 import EditorBlockShell from '../../_shared/EditorBlockShell';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
@@ -17,6 +18,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	);
 
 	return (
+		<>
+		<SpacingControls attributes={ attributes } setAttributes={ setAttributes } />
 		<EditorBlockShell blockProps={ blockProps } clientId={ clientId } title="CB Title Text" textDomain="cb-titch2026">
 			<TextControl
 				label={ __( 'Title', 'cb-titch2026' ) }
@@ -54,5 +57,6 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				onChange={ ( value ) => setAttributes( { ctaStyle: value } ) }
 			/>
 		</EditorBlockShell>
+		</>
 	);
 }

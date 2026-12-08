@@ -38,11 +38,7 @@ foreach ( $tabs as $i => $tab ) {
 $uid                = wp_unique_id( 'tabs-' );
 $wrapper_attributes = get_block_wrapper_attributes(
 	array(
-		'class' => trim(
-			'tabs'
-			. ( ( $attributes['paddingTop'] ?? true ) ? '' : ' tabs--no-pt' )
-			. ( ( $attributes['paddingBottom'] ?? true ) ? '' : ' tabs--no-pb' )
-		),
+		'class' => 'tabs' . cb_titch2026_padding_classes( $attributes, 'tabs' ),
 	)
 );
 ?>

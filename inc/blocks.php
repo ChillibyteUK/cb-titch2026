@@ -440,3 +440,17 @@ function cb_titch2026_background_tone( $hex ) {
 
 	return ( $cream / $bg ) > ( $bg / $ink ) ? 'dark' : 'light';
 }
+
+
+/**
+ * Modifier classes for a block's top/bottom padding toggles (the `paddingTop`
+ * and `paddingBottom` attributes, both on by default).
+ *
+ * @param array  $attributes Block attributes.
+ * @param string $base       Block base class, e.g. 'tabs'.
+ * @return string Space-led class string, e.g. ' tabs--no-pt tabs--no-pb'.
+ */
+function cb_titch2026_padding_classes( $attributes, $base ) {
+	return ( ( $attributes['paddingTop'] ?? true ) ? '' : " {$base}--no-pt" )
+		. ( ( $attributes['paddingBottom'] ?? true ) ? '' : " {$base}--no-pb" );
+}

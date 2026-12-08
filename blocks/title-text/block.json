@@ -26,6 +26,14 @@
 				"outline"
 			],
 			"default": "lime"
+		},
+		"paddingTop": {
+			"type": "boolean",
+			"default": true
+		},
+		"paddingBottom": {
+			"type": "boolean",
+			"default": true
 		}
 	},
 	"supports": {

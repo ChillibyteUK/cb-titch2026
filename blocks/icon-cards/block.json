@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb/icon-cards",
+	"title": "CB Icon Cards",
+	"category": "cb-titch2026",
+	"icon": "grid-view",
+	"attributes": {
+		"items": {
+			"type": "array",
+			"default": []
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"paddingTop": {
+			"type": "boolean",
+			"default": true
+		},
+		"paddingBottom": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": [
+			"full",
+			"wide"
+		],
+		"color": {
+			"background": true,
+			"text": true,
+			"link": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

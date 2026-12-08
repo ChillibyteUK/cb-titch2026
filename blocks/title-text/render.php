@@ -12,7 +12,7 @@ $cta_text  = $attributes['ctaText'] ?? '';
 $cta_url   = $attributes['ctaUrl'] ?? '';
 $cta_style = $attributes['ctaStyle'] ?? 'lime';
 
-$wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'title-text' ) );
+$wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'title-text' . cb_titch2026_padding_classes( $attributes, 'title-text' ) ) );
 ?>
 <section <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() already escapes. ?>>
 	<div class="container title-text__inner">

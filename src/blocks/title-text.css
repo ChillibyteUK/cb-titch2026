@@ -1,6 +1,14 @@
 .title-text {
 	padding-block: var(--space-6);
 
+	&.title-text--no-pt {
+		padding-top: 0;
+	}
+
+	&.title-text--no-pb {
+		padding-bottom: 0;
+	}
+
 	& .title-text__inner {
 		display: grid;
 		gap: var(--space-4) var(--space-5);

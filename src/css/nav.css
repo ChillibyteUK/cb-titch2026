@@ -237,7 +237,6 @@
 		color: var(--col-cream);
 		overflow: visible;
 		transform: scaleX(-1);
-		pointer-events: none;
 	}
 
 	/* Current page: the button fills white, so the (still white) bubble gets a

@@ -1,7 +1,7 @@
 <?php
 /**
  * [social_icons] shortcode — one <a> + get_icon() per platform that has a
- * URL filled in on Site-Wide Settings' General tab (inc/options.php's
+ * URL filled in on Site-Wide Settings' General tab (text="1" adds link text beside each icon) (inc/options.php's
  * options page). Add another platform by adding a matching
  * img/icons/{slug}.svg, a {slug}_url field there, and an entry in
  * $platforms below.
@@ -14,11 +14,13 @@ defined( 'ABSPATH' ) || exit;
 add_shortcode(
 	'social_icons',
 	function ( $atts ) {
-		$atts = shortcode_atts( array( 'class' => '' ), $atts, 'social_icons' );
+		$atts = shortcode_atts( array(
+				'class' => '',
+				'text'  => '',
+			), $atts, 'social_icons' );
 
 		$platforms = array(
 			'whatsapp' => 'WhatsApp',
-			'threads'  => 'Threads',
 			'linkedin' => 'LinkedIn',
 		);
 
@@ -28,6 +30,17 @@ add_shortcode(
 			if ( ! $url ) {
 				continue;
 			}
+			if ( $atts['text'] ) {
+				// text="1": the link text sits beside the icon. WhatsApp reads as a call to
+				// action; the others show their address without the scheme.
+				$text = 'whatsapp' === $slug
+					? __( 'Contact us on WhatsApp', 'cb-titch2026' )
+					: trim( (string) preg_replace( '#^https?://(www\.)?#i', '', $url ), '/' );
+
+				$links .= '<li><a href="' . esc_url( $url ) . '" target="_blank" rel="nofollow noopener noreferrer">' . get_icon( $slug ) . '<span>' . esc_html( $text ) . '</span></a></li>';
+				continue;
+			}
+
 			$links .= '<li><a href="' . esc_url( $url ) . '" target="_blank" rel="nofollow noopener noreferrer" aria-label="' . esc_attr( $label ) . '">' . get_icon( $slug ) . '</a></li>';
 		}
 

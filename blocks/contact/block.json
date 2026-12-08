@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb/contact",
+	"title": "CB Contact",
+	"category": "cb-titch2026",
+	"icon": "email-alt",
+	"attributes": {
+		"formId": {
+			"type": "number",
+			"default": 0
+		},
+		"formTitle": {
+			"type": "string",
+			"default": ""
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": [
+			"full",
+			"wide"
+		]
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

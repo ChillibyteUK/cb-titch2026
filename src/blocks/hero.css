@@ -6,6 +6,7 @@
 	overflow: clip;
 	background-color: var(--col-pink);
 	color: var(--col-cream);
+	--hero-tile: clamp(4.5rem, 7vw, 8rem);
 
 	& > * {
 		grid-area: 1 / 1;
@@ -14,7 +15,8 @@
 	/* Out of flow: the pattern fills the hero but never sets its height. */
 	& .hero__pattern {
 		position: absolute;
-		inset: 0 0 0 auto;
+		/* Nudged right, off the edge (the hero clips it), clear of the heading. */
+		inset: 0 calc(-0.6 * var(--hero-tile)) 0 auto;
 		z-index: 1;
 		display: flex;
 		flex-direction: column;
@@ -34,7 +36,7 @@
 	& .hero__tile {
 		display: block;
 		flex: none;
-		width: clamp(4.5rem, 7vw, 8rem);
+		width: var(--hero-tile);
 		height: auto;
 		fill: transparent;
 		stroke: color-mix(in srgb, var(--col-cream) 40%, transparent);
@@ -50,11 +52,13 @@
 
 	/* CTA styles: the hero is always cream on pink. */
 	& .btn--solid,
-	& .btn--outline {
+	& .btn--outline,
+	& .btn--navy {
 		padding: var(--space-2) var(--space-4);
 		border: 2px solid var(--col-cream);
 		border-radius: 999px;
 		font-weight: var(--fw-600);
+		transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 	}
 
 	& .btn .hl {
@@ -69,6 +73,32 @@
 	& .btn--outline {
 		background-color: transparent;
 		color: var(--col-cream);
+	}
+
+	& .btn--navy {
+		border-color: var(--col-navy);
+		background-color: var(--col-navy);
+		color: var(--col-white);
+	}
+
+	/* Hover and focus go lime, like the Contact button: outline and navy turn
+	   their border and text lime; solid fills lime. */
+	& .btn--outline,
+	& .btn--navy {
+		&:hover,
+		&:focus-visible {
+			border-color: var(--col-lime);
+			color: var(--col-lime);
+		}
+	}
+
+	& .btn--solid {
+		&:hover,
+		&:focus-visible {
+			border-color: var(--col-lime);
+			background-color: var(--col-lime);
+			color: var(--col-navy);
+		}
 	}
 
 	& .hero__inner {
@@ -113,12 +143,6 @@
 		transition: none; /* hide instantly; only the reveal animates */
 	}
 
-	& .btn {
-		border-color: var(--col-cream);
-		background-color: transparent;
-		color: var(--col-cream);
-		font-weight: var(--fw-600);
-	}
 }
 
 /* Below the nav breakpoint the pattern sits behind the text: knock it right back. */

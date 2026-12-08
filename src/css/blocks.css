@@ -652,6 +652,175 @@
 	}
 }
 
+/* --- src/blocks/contact.css --- */
+/* Contact details and socials left, Contact Form 7 form right. */
+.contact {
+	padding-block: var(--space-6);
+
+	& .contact__inner {
+		display: grid;
+		gap: var(--space-5);
+		align-items: start;
+
+		@media (min-width: 992px) {
+			grid-template-columns: 5fr 7fr;
+		}
+	}
+
+	& .contact__details {
+		color: var(--col-navy);
+		font-size: var(--fs-lede);
+
+		& .footer-contact {
+			margin: 0;
+			padding: 0;
+			list-style: none;
+
+			& li {
+				display: flex;
+				align-items: center;
+				gap: var(--space-3);
+			}
+
+			& li + li {
+				margin-top: var(--space-3);
+			}
+
+			& svg {
+				flex: none;
+				width: 1.5rem;
+				height: 1.5rem;
+				color: var(--col-pink);
+			}
+
+			& a {
+				color: inherit;
+				font-size: inherit;
+				text-decoration: none;
+
+				&:hover,
+				&:focus-visible {
+					color: var(--col-pink);
+				}
+			}
+		}
+	}
+
+	& .contact__social {
+		margin-top: var(--space-4);
+
+		& ul {
+			display: grid;
+			gap: var(--space-3);
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		& a {
+			display: inline-flex;
+			align-items: center;
+			gap: var(--space-3);
+			color: var(--col-navy);
+			text-decoration: none;
+			transition: color var(--transition);
+
+			&:hover,
+			&:focus-visible {
+				color: var(--col-pink);
+			}
+		}
+
+		& svg {
+			display: block;
+			flex: none;
+			width: 1.5rem;
+			height: 1.5rem;
+		}
+	}
+
+	& .contact__title {
+		margin: 0 0 var(--space-4);
+		color: var(--col-navy);
+		font-size: var(--fs-h3);
+		text-wrap: balance;
+
+		& .hl {
+			color: var(--col-pink);
+		}
+	}
+
+	/* The form (markup lives in the Contact Form 7 form itself). */
+	& .wpcf7 form {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	& .wpcf7 p {
+		margin: 0;
+	}
+
+	& .cf7-row {
+		display: grid;
+		gap: var(--space-3);
+
+		@media (min-width: 576px) {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	& .cf7-field label {
+		display: block;
+		margin-bottom: var(--space-1);
+		color: var(--col-navy);
+		font-weight: var(--fw-600);
+	}
+
+	& .wpcf7-form-control-wrap {
+		display: block;
+	}
+
+	& textarea {
+		resize: vertical;
+	}
+
+	& .wpcf7-submit {
+		justify-self: start;
+		padding: var(--space-2) var(--space-4);
+		border: 2px solid var(--col-lime);
+		border-radius: 999px;
+		background-color: var(--col-lime);
+		color: var(--col-navy);
+		font-weight: var(--fw-600);
+		transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+
+		&:hover,
+		&:focus-visible {
+			border-color: var(--col-navy);
+			background-color: var(--col-navy);
+			color: var(--col-white);
+		}
+	}
+
+	& .wpcf7-not-valid-tip,
+	& .wpcf7-response-output {
+		margin: var(--space-2) 0 0;
+		color: var(--col-pink);
+		font-size: var(--fs-small);
+	}
+
+	& .wpcf7-response-output {
+		padding: var(--space-2) var(--space-3);
+		border: 2px solid var(--col-pink);
+		border-radius: 0.5rem;
+	}
+
+	& .wpcf7 form.sent .wpcf7-response-output {
+		border-color: var(--col-navy);
+		color: var(--col-navy);
+	}
+}
+
 /* --- src/blocks/hero.css --- */
 .hero {
 	position: relative;
@@ -661,6 +830,7 @@
 	overflow: clip;
 	background-color: var(--col-pink);
 	color: var(--col-cream);
+	--hero-tile: clamp(4.5rem, 7vw, 8rem);
 
 	& > * {
 		grid-area: 1 / 1;
@@ -669,7 +839,8 @@
 	/* Out of flow: the pattern fills the hero but never sets its height. */
 	& .hero__pattern {
 		position: absolute;
-		inset: 0 0 0 auto;
+		/* Nudged right, off the edge (the hero clips it), clear of the heading. */
+		inset: 0 calc(-0.6 * var(--hero-tile)) 0 auto;
 		z-index: 1;
 		display: flex;
 		flex-direction: column;
@@ -689,7 +860,7 @@
 	& .hero__tile {
 		display: block;
 		flex: none;
-		width: clamp(4.5rem, 7vw, 8rem);
+		width: var(--hero-tile);
 		height: auto;
 		fill: transparent;
 		stroke: color-mix(in srgb, var(--col-cream) 40%, transparent);
@@ -705,11 +876,13 @@
 
 	/* CTA styles: the hero is always cream on pink. */
 	& .btn--solid,
-	& .btn--outline {
+	& .btn--outline,
+	& .btn--navy {
 		padding: var(--space-2) var(--space-4);
 		border: 2px solid var(--col-cream);
 		border-radius: 999px;
 		font-weight: var(--fw-600);
+		transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 	}
 
 	& .btn .hl {
@@ -724,6 +897,32 @@
 	& .btn--outline {
 		background-color: transparent;
 		color: var(--col-cream);
+	}
+
+	& .btn--navy {
+		border-color: var(--col-navy);
+		background-color: var(--col-navy);
+		color: var(--col-white);
+	}
+
+	/* Hover and focus go lime, like the Contact button: outline and navy turn
+	   their border and text lime; solid fills lime. */
+	& .btn--outline,
+	& .btn--navy {
+		&:hover,
+		&:focus-visible {
+			border-color: var(--col-lime);
+			color: var(--col-lime);
+		}
+	}
+
+	& .btn--solid {
+		&:hover,
+		&:focus-visible {
+			border-color: var(--col-lime);
+			background-color: var(--col-lime);
+			color: var(--col-navy);
+		}
 	}
 
 	& .hero__inner {
@@ -768,12 +967,6 @@
 		transition: none; /* hide instantly; only the reveal animates */
 	}
 
-	& .btn {
-		border-color: var(--col-cream);
-		background-color: transparent;
-		color: var(--col-cream);
-		font-weight: var(--fw-600);
-	}
 }
 
 /* Below the nav breakpoint the pattern sits behind the text: knock it right back. */

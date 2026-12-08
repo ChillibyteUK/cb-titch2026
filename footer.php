@@ -56,14 +56,7 @@ $cb_cta_url  = $cb_cta_page ? get_permalink( $cb_cta_page ) : home_url( '/' . $c
 		<div class="footer-col footer-col--contact">
 			<h2 class="footer-heading"><?php esc_html_e( 'Contact', 'cb-titch2026' ); ?></h2>
 			<?php
-			$cb_email = do_shortcode( '[contact_email]' );
-			$cb_phone = do_shortcode( '[contact_phone]' );
-			if ( $cb_email || $cb_phone ) {
-				echo '<ul class="footer-contact">';
-				echo $cb_email ? '<li>' . $cb_email . '</li>' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shortcode output is escaped at source.
-				echo $cb_phone ? '<li>' . $cb_phone . '</li>' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shortcode output is escaped at source.
-				echo '</ul>';
-			}
+			echo cb_titch2026_contact_list(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped shortcodes and theme-owned SVGs.
 			?>
 			<a class="nav-cta footer-cta" href="<?php echo esc_url( $cb_cta_url ); ?>">
 				<span><?php esc_html_e( 'Talk to Titch', 'cb-titch2026' ); ?></span>

@@ -157,3 +157,33 @@ function cb_titch2026_localize_animation_and_colour_choices() {
 	);
 }
 add_action( 'enqueue_block_editor_assets', 'cb_titch2026_localize_animation_and_colour_choices' );
+
+/**
+ * Hand the Contact Form 7 forms to the block editor as
+ * window.cbTitch2026Forms = [ { id, title } ], so CB Contact can offer a
+ * picker by form name rather than a bare ID.
+ *
+ * @return void
+ */
+function cb_titch2026_localize_forms() {
+	$forms = array();
+
+	if ( post_type_exists( 'wpcf7_contact_form' ) ) {
+		foreach ( get_posts(
+			array(
+				'post_type'      => 'wpcf7_contact_form',
+				'posts_per_page' => -1,
+				'orderby'        => 'title',
+				'order'          => 'ASC',
+			)
+		) as $form ) {
+			$forms[] = array(
+				'id'    => $form->ID,
+				'title' => $form->post_title,
+			);
+		}
+	}
+
+	wp_add_inline_script( 'wp-blocks', 'window.cbTitch2026Forms = ' . wp_json_encode( $forms ) . ';', 'after' );
+}
+add_action( 'enqueue_block_editor_assets', 'cb_titch2026_localize_forms' );

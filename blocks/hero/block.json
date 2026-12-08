@@ -27,6 +27,7 @@
 			"enum": [
 				"solid",
 				"outline",
+				"navy",
 				"contact"
 			],
 			"default": "solid"
@@ -44,6 +45,7 @@
 			"enum": [
 				"solid",
 				"outline",
+				"navy",
 				"contact"
 			],
 			"default": "outline"

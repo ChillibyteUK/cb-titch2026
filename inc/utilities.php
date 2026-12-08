@@ -132,6 +132,25 @@ function cb_titch2026_animation( $name ) {
 }
 
 /**
+ * The email and phone from Site-Wide Settings as an icon + link list.
+ *
+ * @return string <ul class="footer-contact"> markup, or an empty string if neither is set.
+ */
+function cb_titch2026_contact_list() {
+	$email = do_shortcode( '[contact_email]' );
+	$phone = do_shortcode( '[contact_phone]' );
+
+	if ( ! $email && ! $phone ) {
+		return '';
+	}
+
+	return '<ul class="footer-contact">'
+		. ( $email ? '<li>' . get_icon( 'email' ) . $email . '</li>' : '' )
+		. ( $phone ? '<li>' . get_icon( 'phone' ) . $phone . '</li>' : '' )
+		. '</ul>';
+}
+
+/**
  * [contact_phone] shortcode — tel: link built from Site-Wide Settings'
  * `phone` field, with the href normalised by parse_phone().
  *

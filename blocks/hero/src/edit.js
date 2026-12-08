@@ -42,6 +42,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					options={ [
 						{ label: __( 'Solid', 'cb-titch2026' ), value: 'solid' },
 						{ label: __( 'Outline', 'cb-titch2026' ), value: 'outline' },
+						{ label: __( 'Navy', 'cb-titch2026' ), value: 'navy' },
 						{ label: __( 'Contact', 'cb-titch2026' ), value: 'contact' },
 					] }
 					onChange={ ( value ) => setAttributes( { ctaStyle: value } ) }
@@ -67,6 +68,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					options={ [
 						{ label: __( 'Solid', 'cb-titch2026' ), value: 'solid' },
 						{ label: __( 'Outline', 'cb-titch2026' ), value: 'outline' },
+						{ label: __( 'Navy', 'cb-titch2026' ), value: 'navy' },
 						{ label: __( 'Contact', 'cb-titch2026' ), value: 'contact' },
 					] }
 					onChange={ ( value ) => setAttributes( { ctaStyle2: value } ) }

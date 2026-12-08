@@ -92,13 +92,6 @@ function cb_titch2026_register_settings_page() {
 			'placeholder' => 'https://wa.me/44...',
 			'description' => 'Leave blank to hide this icon from [social_icons] (and the footer).',
 		),
-		'threads_url'              => array(
-			'label'       => 'Threads URL',
-			'type'        => 'url',
-			'section'     => 'cb_titch2026_general',
-			'placeholder' => 'https://threads.com/@...',
-			'description' => 'Leave blank to hide this icon from [social_icons] (and the footer).',
-		),
 		'linkedin_url'             => array(
 			'label'       => 'LinkedIn URL',
 			'type'        => 'url',

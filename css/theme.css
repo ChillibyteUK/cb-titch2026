@@ -966,8 +966,20 @@ ol {
 	list-style: none;
 }
 
+:is(.footer-menu,.footer-contact) li {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+	}
+
 :is(.footer-menu,.footer-contact) li + li {
 		margin-top: var(--space-2);
+	}
+
+:is(.footer-menu,.footer-contact) svg {
+		flex: none;
+		width: 1.1rem;
+		height: 1.1rem;
 	}
 
 :is(.footer-menu,.footer-contact) a {
@@ -2814,6 +2826,147 @@ article h2[id] {
 	}
 }
 
+/* --- src/blocks/contact.css --- */
+/* Contact details and socials left, Contact Form 7 form right. */
+.contact {
+	padding-block: var(--space-6);
+}
+.contact .contact__inner {
+		display: grid;
+		gap: var(--space-5);
+		align-items: start;
+	}
+@media (min-width: 992px) {
+.contact .contact__inner {
+			grid-template-columns: 5fr 7fr;
+	}
+		}
+.contact .contact__details {
+		color: var(--col-navy);
+		font-size: var(--fs-lede);
+	}
+:is(.contact .contact__details) .footer-contact {
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+:is(:is(.contact .contact__details) .footer-contact) li {
+				display: flex;
+				align-items: center;
+				gap: var(--space-3);
+			}
+:is(:is(.contact .contact__details) .footer-contact) li + li {
+				margin-top: var(--space-3);
+			}
+:is(:is(.contact .contact__details) .footer-contact) svg {
+				flex: none;
+				width: 1.5rem;
+				height: 1.5rem;
+				color: var(--col-pink);
+			}
+:is(:is(.contact .contact__details) .footer-contact) a {
+				color: inherit;
+				font-size: inherit;
+				text-decoration: none;
+			}
+:is(:is(:is(.contact .contact__details) .footer-contact) a):hover,:is(:is(:is(.contact .contact__details) .footer-contact) a):focus-visible {
+					color: var(--col-pink);
+				}
+.contact .contact__social {
+		margin-top: var(--space-4);
+	}
+:is(.contact .contact__social) ul {
+			display: grid;
+			gap: var(--space-3);
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+:is(.contact .contact__social) a {
+			display: inline-flex;
+			align-items: center;
+			gap: var(--space-3);
+			color: var(--col-navy);
+			text-decoration: none;
+			transition: color var(--transition);
+		}
+:is(:is(.contact .contact__social) a):hover,:is(:is(.contact .contact__social) a):focus-visible {
+				color: var(--col-pink);
+			}
+:is(.contact .contact__social) svg {
+			display: block;
+			flex: none;
+			width: 1.5rem;
+			height: 1.5rem;
+		}
+.contact .contact__title {
+		margin: 0 0 var(--space-4);
+		color: var(--col-navy);
+		font-size: var(--fs-h3);
+		text-wrap: balance;
+	}
+:is(.contact .contact__title) .hl {
+			color: var(--col-pink);
+		}
+/* The form (markup lives in the Contact Form 7 form itself). */
+.contact .wpcf7 form {
+		display: grid;
+		gap: var(--space-3);
+	}
+.contact .wpcf7 p {
+		margin: 0;
+	}
+.contact .cf7-row {
+		display: grid;
+		gap: var(--space-3);
+	}
+@media (min-width: 576px) {
+.contact .cf7-row {
+			grid-template-columns: 1fr 1fr;
+	}
+		}
+.contact .cf7-field label {
+		display: block;
+		margin-bottom: var(--space-1);
+		color: var(--col-navy);
+		font-weight: var(--fw-600);
+	}
+.contact .wpcf7-form-control-wrap {
+		display: block;
+	}
+.contact textarea {
+		resize: vertical;
+	}
+.contact .wpcf7-submit {
+		justify-self: start;
+		padding: var(--space-2) var(--space-4);
+		border: 2px solid var(--col-lime);
+		border-radius: 999px;
+		background-color: var(--col-lime);
+		color: var(--col-navy);
+		font-weight: var(--fw-600);
+		transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+	}
+:is(.contact .wpcf7-submit):hover,:is(.contact .wpcf7-submit):focus-visible {
+			border-color: var(--col-navy);
+			background-color: var(--col-navy);
+			color: var(--col-white);
+		}
+.contact .wpcf7-not-valid-tip,.contact .wpcf7-response-output {
+		margin: var(--space-2) 0 0;
+		color: var(--col-pink);
+		font-size: var(--fs-small);
+	}
+.contact .wpcf7-response-output {
+		padding: var(--space-2) var(--space-3);
+		border: 2px solid var(--col-pink);
+		border-radius: 0.5rem;
+	}
+.contact .wpcf7 form.sent .wpcf7-response-output {
+		border-color: var(--col-navy);
+		color: var(--col-navy);
+	}
+
 /* --- src/blocks/hero.css --- */
 .hero {
 	position: relative;
@@ -2823,6 +2976,8 @@ article h2[id] {
 	overflow: clip;
 	background-color: var(--col-pink);
 	color: var(--col-cream);
+	--hero-tile: clamp(4.5rem, 7vw, 8rem);
+
 }
 .hero > * {
 		grid-area: 1 / 1;
@@ -2830,7 +2985,8 @@ article h2[id] {
 /* Out of flow: the pattern fills the hero but never sets its height. */
 .hero .hero__pattern {
 		position: absolute;
-		inset: 0 0 0 auto;
+		/* Nudged right, off the edge (the hero clips it), clear of the heading. */
+		inset: 0 calc(-0.6 * var(--hero-tile)) 0 auto;
 		z-index: 1;
 		display: flex;
 		flex-direction: column;
@@ -2848,7 +3004,7 @@ article h2[id] {
 .hero .hero__tile {
 		display: block;
 		flex: none;
-		width: clamp(4.5rem, 7vw, 8rem);
+		width: var(--hero-tile);
 		height: auto;
 		fill: transparent;
 		stroke: color-mix(in srgb, var(--col-cream) 40%, transparent);
@@ -2861,11 +3017,12 @@ article h2[id] {
 			transition-duration: 0.2s; /* quick flash on */
 		}
 /* CTA styles: the hero is always cream on pink. */
-.hero .btn--solid,.hero .btn--outline {
+.hero .btn--solid,.hero .btn--outline,.hero .btn--navy {
 		padding: var(--space-2) var(--space-4);
 		border: 2px solid var(--col-cream);
 		border-radius: 999px;
 		font-weight: var(--fw-600);
+		transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 	}
 .hero .btn .hl {
 		color: inherit; /* pink on this pink block would vanish */
@@ -2878,6 +3035,22 @@ article h2[id] {
 		background-color: transparent;
 		color: var(--col-cream);
 	}
+.hero .btn--navy {
+		border-color: var(--col-navy);
+		background-color: var(--col-navy);
+		color: var(--col-white);
+	}
+/* Hover and focus go lime, like the Contact button: outline and navy turn
+	   their border and text lime; solid fills lime. */
+:is(.hero .btn--outline,.hero .btn--navy):hover,:is(.hero .btn--outline,.hero .btn--navy):focus-visible {
+			border-color: var(--col-lime);
+			color: var(--col-lime);
+		}
+:is(.hero .btn--solid):hover,:is(.hero .btn--solid):focus-visible {
+			border-color: var(--col-lime);
+			background-color: var(--col-lime);
+			color: var(--col-navy);
+		}
 .hero .hero__inner {
 		position: relative;
 		z-index: 2;
@@ -2911,12 +3084,6 @@ article h2[id] {
 		opacity: 0;
 		transform: translateY(1rem);
 		transition: none; /* hide instantly; only the reveal animates */
-	}
-.hero .btn {
-		border-color: var(--col-cream);
-		background-color: transparent;
-		color: var(--col-cream);
-		font-weight: var(--fw-600);
 	}
 
 /* Below the nav breakpoint the pattern sits behind the text: knock it right back. */

@@ -6,7 +6,7 @@
  */
 export function initScrollAnimate() {
 	// Blocks with a scroll-in entrance: hold the CSS entrance until the block is in view.
-	const imageBlocks = document.querySelectorAll('.image-accordion, .cards, .service-index, .title-text, .icon-cards');
+	const imageBlocks = document.querySelectorAll('.image-accordion, .cards, .service-index, .title-text, .icon-cards, .checklist-cards');
 	if (imageBlocks.length && 'IntersectionObserver' in window) {
 		const io = new IntersectionObserver((entries) => {
 			entries.forEach((entry) => {

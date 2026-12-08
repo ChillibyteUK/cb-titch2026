@@ -78,7 +78,12 @@ $cb_cta_url  = $cb_cta_page ? get_permalink( $cb_cta_page ) : home_url( '/' . $c
 			<a class="footer-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 				<img src="<?php echo esc_url( get_template_directory_uri() . '/img/titch-logo.svg' ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" width="268" height="66">
 			</a>
-			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( get_bloginfo( 'name' ) ); ?></p>
+			<p>
+				&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( get_bloginfo( 'name' ) ); ?>
+				<a class="cb" href="https://www.chillibyte.co.uk/" rel="nofollow noopener" target="_blank" title="Website by Chillibyte">
+					<img src="<?php echo esc_url( get_theme_file_uri( 'img/cb.png' ) ); ?>" alt="Website by Chillibyte" width="33" height="16" loading="lazy">
+				</a>
+			</p>
 		</div>
 	</div>
 </footer>

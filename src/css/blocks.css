@@ -441,6 +441,130 @@
 	}
 }
 
+/* --- src/blocks/checklist-cards.css --- */
+/* Centred title and intro over white cards, each with a title and a check-marked
+   list. The cards stay white with navy text; only the title and intro adapt to
+   the background (cream on dark and pink, navy on light). */
+.checklist-cards {
+	--cc-fg: var(--col-cream);
+	--cc-hl: var(--col-lime);
+	padding-block: var(--space-6);
+	color: var(--cc-fg);
+
+	&.is-light {
+		--cc-fg: var(--col-navy);
+		--cc-hl: var(--col-pink);
+	}
+
+	&.checklist-cards--no-pt {
+		padding-top: 0;
+	}
+
+	&.checklist-cards--no-pb {
+		padding-bottom: 0;
+	}
+
+	& .checklist-cards__title {
+		margin-bottom: var(--space-3);
+		font-size: var(--fs-h2);
+		font-weight: var(--fw-700);
+		text-align: center;
+		text-wrap: balance;
+
+		& .hl {
+			color: var(--cc-hl);
+		}
+	}
+
+	& .checklist-cards__intro {
+		max-width: 48rem;
+		margin: 0 auto var(--space-5);
+		font-size: var(--fs-lede);
+		font-weight: var(--fw-400);
+		text-align: center;
+		text-wrap: pretty;
+	}
+
+	& .checklist-cards__list {
+		display: grid;
+		gap: var(--space-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		@media (min-width: 768px) {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+	& .checklist-card {
+		padding: var(--space-4);
+		border-radius: 1rem;
+		background-color: var(--col-white);
+		color: var(--col-navy-dark);
+	}
+
+	& .checklist-card__title {
+		margin-bottom: var(--space-3);
+		color: var(--col-navy);
+		font-size: var(--fs-h4);
+		font-weight: var(--fw-700);
+		text-align: center;
+	}
+
+	& .checklist-card__items {
+		display: grid;
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		& li {
+			position: relative;
+			padding-left: 1.75rem;
+			font-size: var(--fs-base);
+
+			/* Check mark: inline SVG as a mask, so it takes the lime and needs no icon font. */
+			&::before {
+				content: "";
+				position: absolute;
+				top: 0.3em;
+				left: 0;
+				width: 1.05rem;
+				height: 1.05rem;
+				background-color: var(--col-lime);
+				mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8.5l4 4 8-9' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+			}
+		}
+	}
+}
+
+/* Entrance, all plain fades: the title, then the intro, then the cards one
+   after another (scroll-animate.js adds .is-armed, then .is-inview). */
+@media (prefers-reduced-motion: no-preference) {
+	.checklist-cards.is-armed:not(.is-inview) :is(.checklist-cards__title, .checklist-cards__intro, .checklist-card) {
+		opacity: 0;
+	}
+
+	.checklist-cards.is-inview :is(.checklist-cards__title, .checklist-cards__intro, .checklist-card) {
+		animation: checklist-cards-in 0.8s ease-out backwards;
+	}
+
+	.checklist-cards.is-inview .checklist-cards__intro {
+		animation-delay: 0.15s;
+	}
+
+	.checklist-cards.is-inview .checklist-card {
+		animation-delay: calc(0.3s + var(--i, 0) * 0.15s);
+	}
+}
+
+@keyframes checklist-cards-in {
+	from {
+		opacity: 0;
+	}
+}
+
 /* --- src/blocks/hero.css --- */
 .hero {
 	position: relative;
@@ -793,24 +917,23 @@
 }
 
 /* --- src/blocks/service-index.css --- */
-/* White service cards inside a full-width navy band. Each card is one link. Icons are the animated SVGs from
-   img/animations/; they stay paused until the block is in view
-   (scroll-animate.js). */
+/* White service cards inside a full-width navy band. Each card is one link.
+   Icons are the animated SVGs from img/animations/; they stay paused until the
+   block is in view (scroll-animate.js). */
 .service-index {
-	padding-block: var(--space-6);
-
-	&.service-index--no-pt {
-		padding-top: 0;
-	}
-
-	&.service-index--no-pb {
-		padding-bottom: 0;
-	}
-
-	/* The band: full width, navy, with the cards sitting inside it. */
+	/* The navy band is the block: its own padding is the block's padding, so no
+	   white gap is left above or below it. The padding toggles act on the band. */
 	& .service-index__band {
 		padding-block: var(--space-6);
 		background-color: var(--col-navy);
+	}
+
+	&.service-index--no-pt .service-index__band {
+		padding-top: 0;
+	}
+
+	&.service-index--no-pb .service-index__band {
+		padding-bottom: 0;
 	}
 
 	& .service-index__list {

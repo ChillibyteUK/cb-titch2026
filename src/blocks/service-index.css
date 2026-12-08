@@ -1,21 +1,20 @@
-/* White service cards inside a full-width navy band. Each card is one link. Icons are the animated SVGs from
-   img/animations/; they stay paused until the block is in view
-   (scroll-animate.js). */
+/* White service cards inside a full-width navy band. Each card is one link.
+   Icons are the animated SVGs from img/animations/; they stay paused until the
+   block is in view (scroll-animate.js). */
 .service-index {
-	padding-block: var(--space-6);
-
-	&.service-index--no-pt {
-		padding-top: 0;
-	}
-
-	&.service-index--no-pb {
-		padding-bottom: 0;
-	}
-
-	/* The band: full width, navy, with the cards sitting inside it. */
+	/* The navy band is the block: its own padding is the block's padding, so no
+	   white gap is left above or below it. The padding toggles act on the band. */
 	& .service-index__band {
 		padding-block: var(--space-6);
 		background-color: var(--col-navy);
+	}
+
+	&.service-index--no-pt .service-index__band {
+		padding-top: 0;
+	}
+
+	&.service-index--no-pb .service-index__band {
+		padding-bottom: 0;
 	}
 
 	& .service-index__list {

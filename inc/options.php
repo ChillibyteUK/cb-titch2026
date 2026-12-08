@@ -9,17 +9,9 @@
  * plugin rather than rebuilt as part of dropping ACF.
  *
  * Includes field types beyond plain text/email/url inputs — `textarea`/
- * `code` (multi-line values, e.g. a pasted vendor script), `checkbox`,
- * `gallery` (a fixed multi-image list, e.g. an accreditation badge row) and
- * `repeater` (genuinely repeating structured rows, e.g. a client-logo
- * list) — plus a generic tabs pattern once there are enough sections to
- * make one long scrolling page unwieldy. The Scripts tab's three raw markup
- * slots (`custom_head`, `custom_body_open`, `custom_body_close`), gated by
- * `custom_scripts_logged_out_only`, are printed unescaped by design — see
- * inc/head-tags.php. The example fields below
- * (`example_gallery`, `example_repeater`) exist to demonstrate both field
- * types working end to end; rename or replace them with real per-project
- * fields.
+ * `code`, `checkbox`, `gallery` (a fixed multi-image list) and `repeater`
+ * (genuinely repeating structured rows, as used by the Navigation tab's
+ * dropdown features) — plus a generic tabs pattern for sections.
  *
  * @package cb-titch2026
  */
@@ -51,7 +43,7 @@ function cb_titch2026_get_setting( $key, $default = '' ) {
  * Stored as a CSV string (see cb_titch2026_render_gallery_field()) — order
  * is the display order.
  *
- * @param string $key Setting key, e.g. 'example_gallery'.
+ * @param string $key Setting key, e.g. 'my_gallery'.
  * @return int[]
  */
 function cb_titch2026_get_gallery_setting( $key ) {
@@ -78,11 +70,9 @@ function cb_titch2026_register_settings_page() {
 	register_setting( 'cb_titch2026_settings', CB_TITCH2026_SETTINGS_OPTION );
 
 	add_settings_section( 'cb_titch2026_general', 'General', '__return_false', 'theme-general-settings' );
-	add_settings_section( 'cb_titch2026_social', 'Social', '__return_false', 'theme-general-settings' );
 	add_settings_section( 'cb_titch2026_tracking', 'Tracking & Verification', '__return_false', 'theme-general-settings' );
-	add_settings_section( 'cb_titch2026_scripts', 'Scripts', '__return_false', 'theme-general-settings' );
-	add_settings_section( 'cb_titch2026_gallery', 'Gallery', '__return_false', 'theme-general-settings' );
-	add_settings_section( 'cb_titch2026_repeater', 'Repeater', '__return_false', 'theme-general-settings' );
+	add_settings_section( 'cb_titch2026_navigation', 'Navigation', '__return_false', 'theme-general-settings' );
+	add_settings_section( 'cb_titch2026_clients', 'Clients', '__return_false', 'theme-general-settings' );
 
 	$fields = array(
 		'email'                     => array(
@@ -95,19 +85,26 @@ function cb_titch2026_register_settings_page() {
 			'type'    => 'text',
 			'section' => 'cb_titch2026_general',
 		),
-		'facebook_url'              => array(
-			'label'       => 'Facebook URL',
+		'whatsapp_url'             => array(
+			'label'       => 'WhatsApp URL',
 			'type'        => 'url',
-			'section'     => 'cb_titch2026_social',
-			'placeholder' => 'https://facebook.com/...',
-			'description' => 'Leave blank to hide this icon from [social_icons].',
+			'section'     => 'cb_titch2026_general',
+			'placeholder' => 'https://wa.me/44...',
+			'description' => 'Leave blank to hide this icon from [social_icons] (and the footer).',
 		),
-		'instagram_url'             => array(
-			'label'       => 'Instagram URL',
+		'threads_url'              => array(
+			'label'       => 'Threads URL',
 			'type'        => 'url',
-			'section'     => 'cb_titch2026_social',
-			'placeholder' => 'https://instagram.com/...',
-			'description' => 'Leave blank to hide this icon from [social_icons].',
+			'section'     => 'cb_titch2026_general',
+			'placeholder' => 'https://threads.com/@...',
+			'description' => 'Leave blank to hide this icon from [social_icons] (and the footer).',
+		),
+		'linkedin_url'             => array(
+			'label'       => 'LinkedIn URL',
+			'type'        => 'url',
+			'section'     => 'cb_titch2026_general',
+			'placeholder' => 'https://linkedin.com/company/...',
+			'description' => 'Leave blank to hide this icon from [social_icons] (and the footer).',
 		),
 		'ga_property'               => array(
 			'label'       => 'GA Property',
@@ -135,52 +132,78 @@ function cb_titch2026_register_settings_page() {
 			'section'     => 'cb_titch2026_tracking',
 			'description' => 'Content value of the msvalidate.01 meta tag.',
 		),
-		'custom_head'               => array(
-			'label'       => 'Head',
-			'type'        => 'code',
-			'section'     => 'cb_titch2026_scripts',
-			'description' => 'Printed in <head> after the managed GA/GTM tags. Paste vendor snippets verbatim, <script> tags and all — nothing is escaped or filtered.',
-		),
-		'custom_body_open'          => array(
-			'label'       => 'Body Open',
-			'type'        => 'code',
-			'section'     => 'cb_titch2026_scripts',
-			'description' => 'Printed immediately after <body> opens, after the GTM noscript fallback. Where <noscript> tracking pixels belong.',
-		),
-		'custom_body_close'         => array(
-			'label'       => 'Body Close',
-			'type'        => 'code',
-			'section'     => 'cb_titch2026_scripts',
-			'description' => 'Printed just before </body>. Use for anything that must not block rendering — chat widgets, late-loading embeds.',
-		),
-		'custom_scripts_logged_out_only' => array(
-			'label'       => 'Logged-Out Visitors Only',
-			'type'        => 'checkbox',
-			'section'     => 'cb_titch2026_scripts',
-			'default'     => '1',
-			'description' => 'On by default, matching GA/GTM — keeps the team\'s own traffic out of whatever these scripts measure. Untick if a slot holds something every visitor should see, e.g. a chat widget.',
-		),
-		'example_gallery'           => array(
-			'label'       => 'Example Gallery',
+		'client_logos'              => array(
+			'label'       => 'Client logos',
 			'type'        => 'gallery',
-			'section'     => 'cb_titch2026_gallery',
-			'description' => 'A fixed multi-image list — e.g. accreditation badges, a logo strip. Read with cb_titch2026_get_repeater_setting-style helper of your own, mirroring cb_titch2026_get_footer_accreditation_ids() in the cb-hts-js-2026 sibling theme.',
+			'section'     => 'cb_titch2026_clients',
+			'description' => 'Shown in the CB Client Marquee block, in this order. Set each logo\'s alt text (the client name) in the Media Library.',
 		),
-		'example_repeater'          => array(
-			'label'       => 'Example Repeater',
+		'nav_features'              => array(
+			'label'       => 'Dropdown features',
 			'type'        => 'repeater',
-			'section'     => 'cb_titch2026_repeater',
+			'section'     => 'cb_titch2026_navigation',
 			'sub_fields'  => array(
-				'name' => array(
-					'label' => 'Name',
+				'dropdown' => array(
+					'label' => 'Dropdown (menu label, exactly as in the menu)',
 					'type'  => 'text',
+					'cols'  => 6,
 				),
-				'logo' => array(
-					'label' => 'Logo',
-					'type'  => 'image',
+				'headline' => array(
+					'label' => 'Headline (one line per row)',
+					'type'  => 'textarea',
+					'rows'  => 3,
+					'cols'  => 3,
+				),
+				'blurb'    => array(
+					'label' => 'Blurb (optional)',
+					'type'  => 'textarea',
+					'rows'  => 3,
+					'cols'  => 3,
+				),
+				'button'   => array(
+					'label' => 'Button 1 text',
+					'type'  => 'text',
+					'cols'  => 2,
+				),
+				'link'     => array(
+					'label'       => 'Button 1 link',
+					'type'        => 'text',
+					'cols'        => 2,
+					'placeholder' => '/services/marketing-management/',
+				),
+				'button_style' => array(
+					'label'   => 'Button 1 style',
+					'type'    => 'select',
+					'cols'    => 2,
+					'choices' => array(
+						''        => 'Automatic',
+						'solid'   => 'Solid',
+						'outline' => 'Outline',
+					),
+				),
+				'button_2' => array(
+					'label' => 'Button 2 text (optional)',
+					'type'  => 'text',
+					'cols'  => 2,
+				),
+				'link_2'   => array(
+					'label'       => 'Button 2 link',
+					'type'        => 'text',
+					'cols'        => 2,
+					'placeholder' => '/contact/',
+				),
+				'button_2_style' => array(
+					'label'   => 'Button 2 style',
+					'type'    => 'select',
+					'cols'    => 2,
+					'choices' => array(
+						''        => 'Automatic',
+						'solid'   => 'Solid',
+						'outline' => 'Outline',
+					),
 				),
 			),
-			'description' => 'Genuinely repeating structured rows — e.g. a client-logo list. Read with cb_titch2026_get_repeater_setting( \'example_repeater\' ).',
+			'description' => 'The dark card on the left of a header dropdown; a dropdown with no card is just a list. Automatic style is solid pink for a single button; with two, the first is an outline and the second solid. A button link that is also in the dropdown\'s list is hidden from the list.',
 		),
 	);
 
@@ -205,7 +228,7 @@ add_action( 'admin_menu', 'cb_titch2026_register_settings_page' );
  * so rows survive as-is; this just guards the case where the key was never
  * set at all.
  *
- * @param string $key Setting key, e.g. 'example_repeater'.
+ * @param string $key Setting key, e.g. 'nav_features'.
  * @return array[]
  */
 function cb_titch2026_get_repeater_setting( $key ) {
@@ -225,6 +248,11 @@ function cb_titch2026_settings_page_assets( $hook_suffix ) {
 	}
 
 	wp_enqueue_media();
+
+	$admin_css = get_stylesheet_directory() . '/css/settings-admin.css';
+	if ( file_exists( $admin_css ) ) {
+		wp_enqueue_style( 'cb-titch2026-settings-admin', get_stylesheet_directory_uri() . '/css/settings-admin.css', array(), filemtime( $admin_css ) );
+	}
 
 	// filemtime() versioning (not the static theme Version): these are
 	// hand-maintained admin scripts, and a static version serves stale JS
@@ -459,9 +487,19 @@ function cb_titch2026_render_gallery_field( $args ) {
 }
 
 /**
- * Render a generic repeater field — rows of declaratively-configured
- * sub-fields (text, image or file), driven by js/repeater-field.js for add/
- * remove/reorder and per-row media selection.
+ * Render a generic repeater field — each row is a card with a title bar
+ * (number, live title, move/remove) over a 6-column grid of labelled
+ * sub-fields, driven by js/repeater-field.js for add/remove/reorder and
+ * per-row media selection. Styled by css/settings-admin.css.
+ *
+ * Sub-field config (all optional but label and type):
+ * - `cols`        1-6, grid columns the field spans (default 3, i.e. half).
+ * - `group`       a heading printed above this field and those after it.
+ * - `help`        small hint under the field.
+ * - `placeholder` input placeholder.
+ * - `rows`        textarea height (type `textarea` only).
+ * - `choices`     value => label map (type `select` only).
+ * The first text sub-field doubles as the row's title in the title bar.
  *
  * Row indexes in submitted field names don't need to be sequential — the
  * Settings API stores whatever nested array PHP builds from the posted
@@ -478,18 +516,6 @@ function cb_titch2026_render_repeater_field( $args ) {
 	$rows       = cb_titch2026_get_repeater_setting( $key );
 	?>
 	<div class="cb-titch2026-settings-repeater" data-repeater-key="<?php echo esc_attr( $key ); ?>">
-		<div style="display: flex; align-items: center; gap: 12px; padding: 0 12px; margin-bottom: 4px;">
-			<span style="flex: none; width: 22px;"></span>
-			<?php
-			foreach ( $sub_fields as $sub_field ) {
-				$width = 'image' === $sub_field['type'] ? 'flex: none; width: 64px;' : 'flex: 1 1 0%; min-width: 0;';
-				?>
-			<span style="<?php echo esc_attr( $width ); ?> font-size: 12px; font-weight: 600; color: #1d2327;"><?php echo esc_html( $sub_field['label'] ); ?></span>
-				<?php
-			}
-			?>
-			<span style="flex: none; width: 92px;"></span>
-		</div>
 		<div class="cb-titch2026-settings-repeater__rows">
 			<?php
 			$number = 0;
@@ -520,7 +546,7 @@ function cb_titch2026_render_repeater_field( $args ) {
  *
  * @param string     $key        Repeater setting key.
  * @param int|string $index      Row index, or the literal '__INDEX__' placeholder.
- * @param array      $sub_fields Sub-field config: [ name => [ label, type ] ].
+ * @param array      $sub_fields Sub-field config: [ name => [ label, type, cols?, group?, help?, placeholder? ] ].
  * @param array      $row        Existing row values, keyed by sub-field name.
  * @param int        $number     1-based display position — purely visual, unrelated
  *                                to $index; js/repeater-field.js keeps it in sync
@@ -528,101 +554,148 @@ function cb_titch2026_render_repeater_field( $args ) {
  * @return string
  */
 function cb_titch2026_render_repeater_row( $key, $index, $sub_fields, $row, $number ) {
+	// The first text sub-field names the row in its title bar.
+	$title_key = '';
+	foreach ( $sub_fields as $sub_key => $sub_field ) {
+		if ( 'text' === $sub_field['type'] ) {
+			$title_key = $sub_key;
+			break;
+		}
+	}
+	$title = $title_key ? trim( (string) ( $row[ $title_key ] ?? '' ) ) : '';
+
 	ob_start();
 	?>
-	<div class="cb-titch2026-settings-repeater__row" style="display: flex; align-items: flex-end; gap: 12px; border: 1px solid #ccc; padding: 12px; margin-bottom: 8px;">
-		<span
-			class="cb-titch2026-settings-repeater__number"
-			style="flex: none; align-self: center; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #f0f0f1; font-size: 12px; font-weight: 600; color: #50575e;"
-		><?php echo (int) $number; ?></span>
-		<?php
-		foreach ( $sub_fields as $sub_key => $sub_field ) {
-			$name  = sprintf( '%s[%s][%s][%s]', CB_TITCH2026_SETTINGS_OPTION, $key, $index, $sub_key );
-			$value = $row[ $sub_key ] ?? '';
+	<div class="cb-titch2026-settings-repeater__row">
+		<div class="cb-titch2026-settings-repeater__bar">
+			<span class="cb-titch2026-settings-repeater__number"><?php echo (int) $number; ?></span>
+			<strong class="cb-titch2026-settings-repeater__title<?php echo '' === $title ? ' is-empty' : ''; ?>"><?php echo '' !== $title ? esc_html( $title ) : 'New row'; ?></strong>
+			<div class="cb-titch2026-settings-repeater__row-actions">
+				<button type="button" class="button cb-titch2026-settings-repeater__move-up" title="Move up" aria-label="Move up">&#9650;</button>
+				<button type="button" class="button cb-titch2026-settings-repeater__move-down" title="Move down" aria-label="Move down">&#9660;</button>
+				<button type="button" class="button cb-titch2026-settings-repeater__remove-row" title="Remove" aria-label="Remove row">&times;</button>
+			</div>
+		</div>
+		<div class="cb-titch2026-settings-repeater__fields">
+			<?php
+			$last_group = '';
+			foreach ( $sub_fields as $sub_key => $sub_field ) {
+				$name  = sprintf( '%s[%s][%s][%s]', CB_TITCH2026_SETTINGS_OPTION, $key, $index, $sub_key );
+				$value = $row[ $sub_key ] ?? '';
+				$cols  = max( 1, min( 6, (int) ( $sub_field['cols'] ?? 3 ) ) );
 
-			if ( 'image' === $sub_field['type'] ) {
-				$thumb = $value ? wp_get_attachment_image_src( absint( $value ), 'thumbnail' ) : false;
-				?>
-			<div
-				class="cb-titch2026-settings-repeater__image"
-				style="flex: none; position: relative; width: 64px; height: 64px; background: #fff; border: 1px solid #ccc;"
-			>
-				<img
-					src="<?php echo $thumb ? esc_url( $thumb[0] ) : ''; ?>"
-					alt=""
-					style="width: 100%; height: 100%; object-fit: contain; display: <?php echo $thumb ? 'block' : 'none'; ?>;"
-				>
-				<input
-					type="hidden"
-					class="cb-titch2026-settings-repeater__image-input"
-					name="<?php echo esc_attr( $name ); ?>"
-					value="<?php echo esc_attr( $value ); ?>"
-				>
-				<div style="position: absolute; inset: auto 0 0 0; display: flex; background: rgba(0, 0, 0, 0.6);">
-					<button
-						type="button"
-						class="cb-titch2026-settings-repeater__select-image"
-						data-select-label="Select <?php echo esc_attr( $sub_field['label'] ); ?>"
-						title="<?php echo esc_attr( ( $thumb ? 'Replace ' : 'Select ' ) . $sub_field['label'] ); ?>"
-						style="flex: 1; background: none; border: none; color: #fff; cursor: pointer; padding: 2px 0; font-size: 11px; line-height: 1;"
-					>&#9998;</button>
-					<button
-						type="button"
-						class="cb-titch2026-settings-repeater__clear-image"
-						title="Clear"
-						style="flex: 1; background: none; border: none; color: #fff; cursor: pointer; padding: 2px 0; font-size: 13px; line-height: 1; <?php echo $thumb ? '' : 'display: none;'; ?>"
-					>&times;</button>
+				if ( ! empty( $sub_field['group'] ) && $sub_field['group'] !== $last_group ) {
+					$last_group = $sub_field['group'];
+					?>
+			<p class="cb-titch2026-settings-repeater__group"><?php echo esc_html( $last_group ); ?></p>
+					<?php
+				}
+
+				if ( 'image' === $sub_field['type'] ) {
+					$thumb = $value ? wp_get_attachment_image_src( absint( $value ), 'thumbnail' ) : false;
+					?>
+			<div class="cb-titch2026-settings-repeater__field cb-titch2026-settings-repeater__field--<?php echo (int) $cols; ?>">
+				<span class="cb-titch2026-settings-repeater__label"><?php echo esc_html( $sub_field['label'] ); ?></span>
+				<div class="cb-titch2026-settings-repeater__image">
+					<img
+						src="<?php echo $thumb ? esc_url( $thumb[0] ) : ''; ?>"
+						alt=""
+						style="display: <?php echo $thumb ? 'block' : 'none'; ?>;"
+					>
+					<input
+						type="hidden"
+						class="cb-titch2026-settings-repeater__image-input"
+						name="<?php echo esc_attr( $name ); ?>"
+						value="<?php echo esc_attr( $value ); ?>"
+					>
+					<div class="cb-titch2026-settings-repeater__image-tools">
+						<button
+							type="button"
+							class="cb-titch2026-settings-repeater__select-image"
+							data-select-label="Select <?php echo esc_attr( $sub_field['label'] ); ?>"
+							title="<?php echo esc_attr( ( $thumb ? 'Replace ' : 'Select ' ) . $sub_field['label'] ); ?>"
+						>&#9998;</button>
+						<button
+							type="button"
+							class="cb-titch2026-settings-repeater__clear-image"
+							title="Clear"
+							<?php echo $thumb ? '' : 'style="display: none;"'; ?>
+						>&times;</button>
+					</div>
 				</div>
 			</div>
-				<?php
-			} elseif ( 'file' === $sub_field['type'] ) {
-				$file_name = $value ? basename( get_attached_file( absint( $value ) ) ) : '';
-				?>
-			<div
-				class="cb-titch2026-settings-repeater__file"
-				style="flex: 1 1 0%; min-width: 0;"
-			>
-				<span
-					class="cb-titch2026-settings-repeater__file-name"
-					style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; margin-bottom: 4px;"
-				><?php echo $file_name ? esc_html( $file_name ) : 'No file selected.'; ?></span>
+					<?php
+				} elseif ( 'file' === $sub_field['type'] ) {
+					$file_name = $value ? basename( get_attached_file( absint( $value ) ) ) : '';
+					?>
+			<div class="cb-titch2026-settings-repeater__field cb-titch2026-settings-repeater__field--<?php echo (int) $cols; ?> cb-titch2026-settings-repeater__file">
+				<span class="cb-titch2026-settings-repeater__label"><?php echo esc_html( $sub_field['label'] ); ?></span>
+				<span class="cb-titch2026-settings-repeater__file-name"><?php echo $file_name ? esc_html( $file_name ) : 'No file selected.'; ?></span>
 				<input
 					type="hidden"
 					class="cb-titch2026-settings-repeater__image-input"
 					name="<?php echo esc_attr( $name ); ?>"
 					value="<?php echo esc_attr( $value ); ?>"
 				>
-				<button
-					type="button"
-					class="button cb-titch2026-settings-repeater__select-image"
-					data-select-label="Select <?php echo esc_attr( $sub_field['label'] ); ?>"
-					data-button-text="Use this file"
-				>Select file</button>
-				<button
-					type="button"
-					class="button cb-titch2026-settings-repeater__clear-image"
-					<?php echo $file_name ? '' : 'style="display: none;"'; ?>
-				>Clear</button>
+				<span>
+					<button
+						type="button"
+						class="button cb-titch2026-settings-repeater__select-image"
+						data-select-label="Select <?php echo esc_attr( $sub_field['label'] ); ?>"
+						data-button-text="Use this file"
+					>Select file</button>
+					<button
+						type="button"
+						class="button cb-titch2026-settings-repeater__clear-image"
+						<?php echo $file_name ? '' : 'style="display: none;"'; ?>
+					>Clear</button>
+				</span>
 			</div>
-				<?php
-			} else {
-				?>
-			<input
-				type="text"
-				class="regular-text"
-				style="flex: 1 1 0%; min-width: 0; width: 100%;"
-				aria-label="<?php echo esc_attr( $sub_field['label'] ); ?>"
-				name="<?php echo esc_attr( $name ); ?>"
-				value="<?php echo esc_attr( $value ); ?>"
-			>
-				<?php
+					<?php
+				} elseif ( 'select' === $sub_field['type'] ) {
+					?>
+			<label class="cb-titch2026-settings-repeater__field cb-titch2026-settings-repeater__field--<?php echo (int) $cols; ?>">
+				<span class="cb-titch2026-settings-repeater__label"><?php echo esc_html( $sub_field['label'] ); ?></span>
+				<select name="<?php echo esc_attr( $name ); ?>">
+					<?php foreach ( $sub_field['choices'] as $choice_value => $choice_label ) : ?>
+					<option value="<?php echo esc_attr( $choice_value ); ?>"<?php selected( (string) $value, (string) $choice_value ); ?>><?php echo esc_html( $choice_label ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+					<?php
+				} elseif ( 'textarea' === $sub_field['type'] ) {
+					?>
+			<label class="cb-titch2026-settings-repeater__field cb-titch2026-settings-repeater__field--<?php echo (int) $cols; ?>">
+				<span class="cb-titch2026-settings-repeater__label"><?php echo esc_html( $sub_field['label'] ); ?></span>
+				<textarea
+					rows="<?php echo (int) ( $sub_field['rows'] ?? 3 ); ?>"
+					name="<?php echo esc_attr( $name ); ?>"
+					<?php echo ! empty( $sub_field['placeholder'] ) ? 'placeholder="' . esc_attr( $sub_field['placeholder'] ) . '"' : ''; ?>
+				><?php echo esc_textarea( $value ); ?></textarea>
+				<?php if ( ! empty( $sub_field['help'] ) ) : ?>
+				<span class="description"><?php echo esc_html( $sub_field['help'] ); ?></span>
+				<?php endif; ?>
+			</label>
+					<?php
+				} else {
+					?>
+			<label class="cb-titch2026-settings-repeater__field cb-titch2026-settings-repeater__field--<?php echo (int) $cols; ?>">
+				<span class="cb-titch2026-settings-repeater__label"><?php echo esc_html( $sub_field['label'] ); ?></span>
+				<input
+					type="text"
+					<?php echo $sub_key === $title_key ? 'data-row-title' : ''; ?>
+					name="<?php echo esc_attr( $name ); ?>"
+					value="<?php echo esc_attr( $value ); ?>"
+					<?php echo ! empty( $sub_field['placeholder'] ) ? 'placeholder="' . esc_attr( $sub_field['placeholder'] ) . '"' : ''; ?>
+				>
+				<?php if ( ! empty( $sub_field['help'] ) ) : ?>
+				<span class="description"><?php echo esc_html( $sub_field['help'] ); ?></span>
+				<?php endif; ?>
+			</label>
+					<?php
+				}
 			}
-		}
-		?>
-		<div class="cb-titch2026-settings-repeater__row-actions" style="flex: none; display: flex; gap: 4px;">
-			<button type="button" class="button cb-titch2026-settings-repeater__move-up" title="Move up">&#9650;</button>
-			<button type="button" class="button cb-titch2026-settings-repeater__move-down" title="Move down">&#9660;</button>
-			<button type="button" class="button cb-titch2026-settings-repeater__remove-row" title="Remove">&times;</button>
+			?>
 		</div>
 	</div>
 	<?php

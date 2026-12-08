@@ -99,6 +99,39 @@ function get_icon( $name ) {
 }
 
 /**
+ * SVG animations available to blocks: every img/animations/*.svg, slug => label.
+ * Drop a self-contained animated .svg in that folder and it appears in block pickers.
+ *
+ * @return array
+ */
+function cb_titch2026_animation_choices() {
+	$choices = array();
+
+	foreach ( (array) glob( get_template_directory() . '/img/animations/*.svg' ) as $file ) {
+		$slug             = basename( $file, '.svg' );
+		$choices[ $slug ] = ucwords( str_replace( array( '-', '_' ), ' ', $slug ) );
+	}
+
+	return $choices;
+}
+
+/**
+ * Inline an SVG animation from img/animations/ by slug.
+ *
+ * @param string $name Animation slug.
+ * @return string SVG markup, or an empty string if it doesn't exist.
+ */
+function cb_titch2026_animation( $name ) {
+	$path = get_template_directory() . '/img/animations/' . basename( (string) $name ) . '.svg';
+
+	if ( ! $name || ! file_exists( $path ) ) {
+		return '';
+	}
+
+	return file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+}
+
+/**
  * [contact_phone] shortcode — tel: link built from Site-Wide Settings'
  * `phone` field, with the href normalised by parse_phone().
  *

@@ -88,6 +88,13 @@
 			}
 		} );
 
+		$row.find( '[data-row-title]' ).on( 'input', function () {
+			var value = $.trim( this.value );
+			$row.find( '.cb-titch2026-settings-repeater__title' )
+				.text( value || 'New row' )
+				.toggleClass( 'is-empty', ! value );
+		} );
+
 		bindImagePicker( $row );
 	}
 

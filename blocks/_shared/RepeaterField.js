@@ -1,7 +1,8 @@
 import { __ } from '@wordpress/i18n';
-import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
-import { TextControl, TextareaControl, ToggleControl, Button, RadioControl } from '@wordpress/components';
+import { MediaUpload, MediaUploadCheck, RichText } from '@wordpress/block-editor';
+import { TextControl, TextareaControl, ToggleControl, Button, RadioControl, SelectControl } from '@wordpress/components';
 import SiteUrlInput from './SiteUrlInput';
+import PostTypePicker from './PostTypePicker';
 import useRowMotion from './useRowMotion';
 
 /**
@@ -27,7 +28,7 @@ import useRowMotion from './useRowMotion';
  * @param {string}   props.label    Field group label.
  * @param {Object[]} props.value    Current rows.
  * @param {Function} props.onChange ( rows ) => void
- * @param {Object[]} props.fields   [ { name, label, type: 'text'|'number'|'textarea'|'image'|'file'|'link'|'radio', help, mimeTypes, linkTarget, options } ]
+ * @param {Object[]} props.fields   [ { name, label, type: 'text'|'number'|'textarea'|'richtext'|'image'|'file'|'link'|'radio'|'select'|'post', inline (share a line with the previous field), help, mimeTypes, linkTarget, options } ]
  *                                  The URL half of a `link` field is SiteUrlInput (type-ahead search of
  *                                  pages and posts, plain text when nothing matches).
  *                                  `linkTarget` (link fields only) adds an "open in new tab" toggle,
@@ -41,6 +42,16 @@ import useRowMotion from './useRowMotion';
 export default function RepeaterField( { label, value, onChange, fields, emptyRow, layout = 'row' } ) {
 	const isColumn = 'column' === layout;
 	const rows = value || [];
+
+	// A field with `inline: true` shares a line with the field before it.
+	const fieldGroups = fields.reduce( ( groups, field ) => {
+		if ( field.inline && groups.length ) {
+			groups[ groups.length - 1 ].push( field );
+		} else {
+			groups.push( [ field ] );
+		}
+		return groups;
+	}, [] );
 
 	function updateRow( index, patch ) {
 		const next = rows.slice();
@@ -94,7 +105,8 @@ export default function RepeaterField( { label, value, onChange, fields, emptyRo
 					ref={ setRowRef( keys[ index ] ) }
 				>
 					<span className="cb-titch2026-repeater-field__number">{ index + 1 }</span>
-					{ fields.map( ( field ) => {
+					{ fieldGroups.map( ( group ) => {
+						const renderField = ( field ) => {
 						if ( 'image' === field.type ) {
 							return (
 								<MediaUploadCheck key={ field.name }>
@@ -128,18 +140,20 @@ export default function RepeaterField( { label, value, onChange, fields, emptyRo
 							return (
 								<div className="cb-titch2026-repeater-field__link" key={ field.name }>
 									<TextControl
-										label={ __( `${ field.label } Title`, 'cb-titch2026' ) }
+										label={ __( `${ field.label } Text`, 'cb-titch2026' ) }
 										hideLabelFromVision={ ! isColumn }
 										value={ row[ `${ field.name }Text` ] || '' }
 										onChange={ ( v ) => updateRow( index, { [ `${ field.name }Text` ]: v } ) }
 									/>
-									<span className={ isColumn ? 'cb-titch2026-editor-field__label' : 'screen-reader-text' }>
-										{ __( `${ field.label } URL`, 'cb-titch2026' ) }
-									</span>
-									<SiteUrlInput
-										value={ row[ field.name ] }
-										onChange={ ( v ) => updateRow( index, { [ field.name ]: v } ) }
-									/>
+									<div className="cb-titch2026-repeater-field__link-url">
+										<span className={ isColumn ? 'cb-titch2026-editor-field__label' : 'screen-reader-text' }>
+											{ __( `${ field.label } URL`, 'cb-titch2026' ) }
+										</span>
+										<SiteUrlInput
+											value={ row[ field.name ] }
+											onChange={ ( v ) => updateRow( index, { [ field.name ]: v } ) }
+										/>
+									</div>
 									{ field.help && <p className="cb-titch2026-editor-field__help">{ field.help }</p> }
 									{ field.linkTarget && (
 										<ToggleControl
@@ -183,6 +197,24 @@ export default function RepeaterField( { label, value, onChange, fields, emptyRo
 							);
 						}
 
+						if ( 'richtext' === field.type ) {
+							return (
+								<div className="cb-titch2026-editor-field" key={ field.name }>
+									<span className={ isColumn ? 'cb-titch2026-editor-field__label' : 'screen-reader-text' }>
+										{ field.label }
+									</span>
+									<RichText
+										tagName="div"
+										className="cb-titch2026-repeater-field__richtext"
+										value={ row[ field.name ] || '' }
+										onChange={ ( v ) => updateRow( index, { [ field.name ]: v } ) }
+										allowedFormats={ field.allowedFormats || [ 'core/bold', 'core/italic', 'core/link', 'cb-titch2026/lede' ] }
+										placeholder={ field.placeholder || '' }
+									/>
+								</div>
+							);
+						}
+
 						if ( 'textarea' === field.type ) {
 							return (
 								<TextareaControl
@@ -203,6 +235,19 @@ export default function RepeaterField( { label, value, onChange, fields, emptyRo
 									label={ field.label }
 									hideLabelFromVision={ ! isColumn }
 									selected={ row[ field.name ] || '' }
+									options={ field.options || [] }
+									onChange={ ( v ) => updateRow( index, { [ field.name ]: v } ) }
+								/>
+							);
+						}
+
+						if ( 'select' === field.type ) {
+							return (
+								<SelectControl
+									key={ field.name }
+									label={ field.label }
+									hideLabelFromVision={ ! isColumn }
+									value={ row[ field.name ] || '' }
 									options={ field.options || [] }
 									onChange={ ( v ) => updateRow( index, { [ field.name ]: v } ) }
 								/>
@@ -232,6 +277,14 @@ export default function RepeaterField( { label, value, onChange, fields, emptyRo
 								onChange={ ( v ) => updateRow( index, { [ field.name ]: v } ) }
 								help={ field.help }
 							/>
+						);
+						};
+						return group.length > 1 ? (
+							<div className="cb-titch2026-repeater-field__pair" key={ group[ 0 ].name }>
+								{ group.map( renderField ) }
+							</div>
+						) : (
+							renderField( group[ 0 ] )
 						);
 					} ) }
 					<div className="cb-titch2026-repeater-field__row-actions">

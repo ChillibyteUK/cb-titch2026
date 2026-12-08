@@ -8,27 +8,53 @@
  */
 
 :root {
-  /* Colour palette — rename/replace per project, keep the slug shape */
+  /* Colour palette (client brand, from the V3 design spec).
+     Contrast against AA (4.5:1 text, 3:1 large text / UI):
+       white / navy / navy-dark ........ 15–17:1
+       white on pink ................... 5.3:1   cream on pink ... 4.8:1
+       lime, cream on navy ......... 9–14:1  navy on pink-pale ..... 11.5:1
+       pink on white ................... 5.3:1
+     DO NOT use: pink on navy (2.9:1, fails even for large text — use
+     pink-light there), white on lime (1.6:1), grey as text on white (3.5:1,
+     UI borders and large text only). */
   --col-white: #ffffff;
-  --col-black: #000000;
-  --col-grey-100: #f5f5f5;
-  --col-grey-300: #d9d9d9;
-  --col-grey-700: #4a4a4a;
-  --col-blue-700: #1d4ed8;
+  --col-navy: #00264b;
+  --col-navy-dark: #001d34;
+  --col-pink: #d50d47;
+  --col-pink-light: #f45281; /* pink for text on navy: 4.6:1 (5.2:1 on navy-dark) */
+  --col-pink-pale: #f7d9d7;
+  --col-lime: #c8d400;
+  --col-cream: #f4f6cc;
+  --col-grey: #878a8f;
+  --col-grey-light: #ccd3db;
+  --col-grey-pale: #eceff3; /* light surface for the service icons; navy on it 14:1 */
 
-  --col-primary: var(--col-blue-700);
-  --col-body: var(--col-black);
+  --col-primary: var(--col-navy);
+  --col-accent: var(--col-pink);
+  --col-body: var(--col-navy);
   --col-body-bg: var(--col-white);
 
-  /* Type scale */
-  --font-family-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --fs-base: 1rem;
-  --fs-h1: clamp(2rem, 1.6rem + 2vw, 3rem);
-  --fs-h2: clamp(1.6rem, 1.35rem + 1.25vw, 2.25rem);
-  --fs-h3: clamp(1.3rem, 1.15rem + 0.75vw, 1.75rem);
-  --fs-h4: 1.25rem;
-  --fs-h5: 1.1rem;
+  /* Aliases kept for nav.css / forms.css / tables.css / toc.css */
+  --col-grey-100: var(--col-white);
+  --col-grey-300: var(--col-grey-light);
+
+  /* Type — Poppins. Sizes are rem clamp()s fluid between 360px and 1920px
+     viewports (desktop maximum taken from the 1920px comps, px / 16). Body
+     is capped at 18px and lede at 20px by client instruction. The rem part
+     of each preferred value keeps text zoomable (WCAG 1.4.4). */
+  /* Poppins, three static weights only: 400 body, 600 buttons/UI, 700 headings. */
+  --font-family-base: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-base: clamp(1rem, 0.971rem + 0.128vw, 1.125rem);
+  --fs-lede: clamp(1.125rem, 1.096rem + 0.128vw, 1.25rem);
+  --fs-banner: clamp(3rem, 2.135rem + 3.846vw, 6.75rem);
+  --fs-h1: clamp(2.25rem, 1.76rem + 2.179vw, 4.375rem);
+  --fs-h2: clamp(1.875rem, 1.587rem + 1.282vw, 3.125rem);
+  --fs-h3: clamp(1.5rem, 1.327rem + 0.769vw, 2.25rem);
+  --fs-h4: clamp(1.25rem, 1.135rem + 0.513vw, 1.75rem);
+  --fs-h5: clamp(1.125rem, 1.067rem + 0.256vw, 1.375rem);
   --fs-h6: 1rem;
+  --fs-btn-lg: clamp(1.125rem, 1.038rem + 0.385vw, 1.5rem);
+  --fs-btn: 1.125rem;
   --fs-small: 0.875rem;
   --fw-400: 400;
   --fw-600: 600;
@@ -36,13 +62,14 @@
 
   /* Semantic aliases — generate-utilities.js emits a matching .fw-* class
 	   for every custom property here, so these are free utility classes too
-	   (.fw-normal, .fw-semibold, .fw-bold), not just tokens for use in CSS. */
+	   (.fw-normal, .fw-semibold, .fw-bold). */
   --fw-normal: var(--fw-400);
   --fw-semibold: var(--fw-600);
   --fw-bold: var(--fw-700);
 
-  --line-height-base: 1.5;
-  --line-height-heading: 1.2;
+  --line-height-base: 1.6; /* comp has 2.0 for light body; too loose to read */
+  --line-height-heading: 1.15;
+  --line-height-display: 1.05; /* banner and h1 — big type needs tighter leading */
 
   /* Spacing scale — used by both hand-authored CSS and the utility generator */
   --space-0: 0;
@@ -71,5 +98,5 @@
 	   a new class per layout. Smaller value = more columns fit. */
   --grid-min: 16rem;
 
-  --nav-height: 4rem;
+  --nav-height: 5rem;
 }

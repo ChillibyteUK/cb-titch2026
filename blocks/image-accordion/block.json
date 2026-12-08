@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb/image-accordion",
+	"title": "CB Image Accordion",
+	"category": "cb-titch2026",
+	"icon": "list-view",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"animation": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": []
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"backgroundColor": {
+			"type": "string",
+			"default": "navy"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": [
+			"full",
+			"wide"
+		],
+		"color": {
+			"background": true,
+			"text": true,
+			"link": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

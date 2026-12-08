@@ -26,8 +26,9 @@ function cb_titch2026_setup() {
 	// Rename/extend per project.
 	register_nav_menus(
 		array(
-			'primary' => __( 'Primary Menu', 'cb-titch2026' ),
-			'footer'  => __( 'Footer Menu', 'cb-titch2026' ),
+			'primary'  => __( 'Primary Menu', 'cb-titch2026' ),
+			'footer'   => __( 'Footer Menu', 'cb-titch2026' ),
+			'footer-2' => __( 'Footer Menu 2', 'cb-titch2026' ),
 		)
 	);
 }

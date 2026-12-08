@@ -12,33 +12,63 @@
           "origin": "theme"
         },
         {
-          "name": "black",
-          "slug": "black",
-          "color": "#000000",
+          "name": "navy",
+          "slug": "navy",
+          "color": "#00264b",
           "origin": "theme"
         },
         {
-          "name": "grey-100",
-          "slug": "grey-100",
-          "color": "#f5f5f5",
+          "name": "navy-dark",
+          "slug": "navy-dark",
+          "color": "#001d34",
           "origin": "theme"
         },
         {
-          "name": "grey-300",
-          "slug": "grey-300",
-          "color": "#d9d9d9",
+          "name": "pink",
+          "slug": "pink",
+          "color": "#d50d47",
           "origin": "theme"
         },
         {
-          "name": "grey-700",
-          "slug": "grey-700",
-          "color": "#4a4a4a",
+          "name": "pink-light",
+          "slug": "pink-light",
+          "color": "#f45281",
           "origin": "theme"
         },
         {
-          "name": "blue-700",
-          "slug": "blue-700",
-          "color": "#1d4ed8",
+          "name": "pink-pale",
+          "slug": "pink-pale",
+          "color": "#f7d9d7",
+          "origin": "theme"
+        },
+        {
+          "name": "lime",
+          "slug": "lime",
+          "color": "#c8d400",
+          "origin": "theme"
+        },
+        {
+          "name": "cream",
+          "slug": "cream",
+          "color": "#f4f6cc",
+          "origin": "theme"
+        },
+        {
+          "name": "grey",
+          "slug": "grey",
+          "color": "#878a8f",
+          "origin": "theme"
+        },
+        {
+          "name": "grey-light",
+          "slug": "grey-light",
+          "color": "#ccd3db",
+          "origin": "theme"
+        },
+        {
+          "name": "grey-pale",
+          "slug": "grey-pale",
+          "color": "#eceff3",
           "origin": "theme"
         }
       ]
@@ -48,37 +78,57 @@
         {
           "name": "base",
           "slug": "base",
-          "size": "1rem"
+          "size": "clamp(1rem, 0.971rem + 0.128vw, 1.125rem)"
+        },
+        {
+          "name": "lede",
+          "slug": "lede",
+          "size": "clamp(1.125rem, 1.096rem + 0.128vw, 1.25rem)"
+        },
+        {
+          "name": "banner",
+          "slug": "banner",
+          "size": "clamp(3rem, 2.135rem + 3.846vw, 6.75rem)"
         },
         {
           "name": "h1",
           "slug": "h1",
-          "size": "clamp(2rem, 1.6rem + 2vw, 3rem)"
+          "size": "clamp(2.25rem, 1.76rem + 2.179vw, 4.375rem)"
         },
         {
           "name": "h2",
           "slug": "h2",
-          "size": "clamp(1.6rem, 1.35rem + 1.25vw, 2.25rem)"
+          "size": "clamp(1.875rem, 1.587rem + 1.282vw, 3.125rem)"
         },
         {
           "name": "h3",
           "slug": "h3",
-          "size": "clamp(1.3rem, 1.15rem + 0.75vw, 1.75rem)"
+          "size": "clamp(1.5rem, 1.327rem + 0.769vw, 2.25rem)"
         },
         {
           "name": "h4",
           "slug": "h4",
-          "size": "1.25rem"
+          "size": "clamp(1.25rem, 1.135rem + 0.513vw, 1.75rem)"
         },
         {
           "name": "h5",
           "slug": "h5",
-          "size": "1.1rem"
+          "size": "clamp(1.125rem, 1.067rem + 0.256vw, 1.375rem)"
         },
         {
           "name": "h6",
           "slug": "h6",
           "size": "1rem"
+        },
+        {
+          "name": "btn-lg",
+          "slug": "btn-lg",
+          "size": "clamp(1.125rem, 1.038rem + 0.385vw, 1.5rem)"
+        },
+        {
+          "name": "btn",
+          "slug": "btn",
+          "size": "1.125rem"
         },
         {
           "name": "small",

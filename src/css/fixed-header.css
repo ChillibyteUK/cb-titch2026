@@ -2,8 +2,7 @@
  * Fixed header with a static offset — no JS measuring, no layout shift.
  * .navbar is exactly --nav-height tall (content vertically centred), so
  * plain padding-top on main always clears it. Padding, not margin: a margin
- * would collapse with the first child's own margin-top and swallow it. The
- * +1px covers a 1px header border-bottom, if the project adds one.
+ * would collapse with the first child's own margin-top and swallow it.
  *
  * --nav-height (tokens.css) is the desktop height; --nav-height-mobile
  * replaces it below the lg breakpoint (992px — hand-kept in sync with
@@ -27,7 +26,7 @@
 	left: 0;
 	right: 0;
 	z-index: 50;
-	background-color: var(--col-body-bg);
+	background-color: var(--header-bg, var(--col-body-bg));
 	/* Backstop: a fixed left:0/right:0 bar sizes against the scrollable
 	   overflow width (not the viewport) once the page scrolls sideways for
 	   any reason, stretching the nav with it. Viewport units are immune. */
@@ -45,7 +44,7 @@ body.admin-bar #masthead {
 }
 
 main {
-	padding-top: calc(var(--nav-height) + 1px);
+	padding-top: var(--nav-height);
 }
 
 .navbar {

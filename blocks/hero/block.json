@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb/hero",
+	"title": "CB Hero",
+	"category": "cb-titch2026",
+	"icon": "cover-image",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"intro": {
+			"type": "string",
+			"default": ""
+		},
+		"ctaText": {
+			"type": "string",
+			"default": ""
+		},
+		"ctaUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"ctaStyle": {
+			"type": "string",
+			"enum": [
+				"solid",
+				"outline",
+				"contact"
+			],
+			"default": "solid"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": [
+			"full",
+			"wide"
+		]
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

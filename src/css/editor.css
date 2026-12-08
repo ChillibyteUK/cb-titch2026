@@ -203,6 +203,16 @@
 }
 
 /*
+ * Two fields side by side, 50:50 (e.g. CTA text + URL). Its children are the
+ * same white padded fields as elsewhere; the 1px grey gap is the divider.
+ */
+.cb-titch2026-editor-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1px;
+}
+
+/*
  * Controls nested inside a custom field wrapper (the URL input, whose own
  * input is a base control) must not take the shell's base-control padding as
  * well as the wrapper's — that was the inset, double-padded URL field.
@@ -383,9 +393,18 @@
 }
 
 .cb-titch2026-repeater-field__link {
-	display: flex;
-	flex-direction: column;
-	gap: 0;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0 12px;
+	align-items: start;
+	min-width: 0;
+}
+
+.cb-titch2026-repeater-field__link > :not(.cb-titch2026-repeater-field__link-url):not(.components-base-control) {
+	grid-column: 1 / -1;
+}
+
+.cb-titch2026-repeater-field__link-url {
 	min-width: 0;
 }
 
@@ -439,4 +458,30 @@
 		animation: none;
 		background-color: rgb(255 180 34 / 0.4);
 	}
+}
+
+.cb-titch2026-repeater-field__pair {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0 12px;
+	min-width: 0;
+}
+
+.cb-titch2026-repeater-field__richtext {
+	min-height: 5.5rem;
+	padding: 8px;
+	border: 1px solid #949494;
+	border-radius: 2px;
+	background: #fff;
+	color: #1e1e1e;
+}
+
+.cb-titch2026-repeater-field__richtext:focus {
+	border-color: var(--wp-admin-theme-color, #007cba);
+	box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #007cba);
+	outline: 2px solid transparent;
+}
+
+.cb-titch2026-editor-row--thirds {
+	grid-template-columns: repeat(3, 1fr);
 }

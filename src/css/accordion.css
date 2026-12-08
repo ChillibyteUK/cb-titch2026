@@ -29,7 +29,7 @@
   padding-block: var(--space-3);
   list-style: none;
   cursor: pointer;
-  font-weight: var(--fw-700);
+  font-weight: var(--fw-600);
 }
 
 .accordion-header::-webkit-details-marker {
@@ -50,5 +50,5 @@
 
 .accordion-body {
   padding-bottom: var(--space-3);
-  color: var(--col-black);
+  color: var(--col-navy-dark);
 }

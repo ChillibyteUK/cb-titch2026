@@ -1,0 +1,85 @@
+/* White cards on a coloured band (pink by default; any palette colour works).
+   The cards stay white with navy text, so only the section title adapts. */
+.cards {
+	--cards-title: var(--col-cream);
+	--cards-hl: var(--col-lime);
+	padding-block: var(--space-6);
+
+	&.is-light {
+		--cards-title: var(--col-navy);
+		--cards-hl: var(--col-pink);
+	}
+
+	& .cards__title {
+		margin-bottom: var(--space-5);
+		color: var(--cards-title);
+		font-size: var(--fs-h2);
+		font-weight: var(--fw-700);
+		text-align: center;
+		text-wrap: balance;
+
+		& .hl {
+			color: var(--cards-hl);
+		}
+	}
+
+	& .cards__list {
+		gap: var(--space-4);
+		padding: 0;
+		list-style: none;
+	}
+
+	& .cards__card {
+		padding: var(--space-4);
+		border-radius: 1rem;
+		background-color: var(--col-white);
+		color: var(--col-navy-dark);
+		transition: transform var(--transition), box-shadow var(--transition);
+
+		&:hover {
+			transform: translateY(-0.25rem);
+			box-shadow: 0 0.75rem 1.5rem color-mix(in srgb, var(--col-navy-dark) 25%, transparent);
+		}
+
+		& h3 {
+			margin-bottom: var(--space-2);
+			color: var(--col-pink);
+			font-size: var(--fs-h4);
+			font-weight: var(--fw-700);
+		}
+
+		& p {
+			font-size: var(--fs-base);
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cards .cards__card {
+		transition: none;
+
+		&:hover {
+			transform: none;
+		}
+	}
+}
+
+/* Staggered entrance: cards rise and fade in one after another once the block
+   is in view (scroll-animate.js adds .is-armed, then .is-inview). */
+@media (prefers-reduced-motion: no-preference) {
+	.cards.is-armed:not(.is-inview) .cards__card {
+		opacity: 0;
+	}
+
+	.cards.is-inview .cards__card {
+		animation: cards-in 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+		animation-delay: calc(var(--i, 0) * 0.15s);
+	}
+}
+
+@keyframes cards-in {
+	from {
+		opacity: 0;
+		transform: translateY(2rem);
+	}
+}

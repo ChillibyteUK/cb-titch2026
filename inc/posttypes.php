@@ -50,6 +50,37 @@ function cb_titch2026_register_post_types() {
 	);
 	*/
 
+	register_post_type(
+		'work',
+		array(
+			'labels'          => array(
+				'name'               => 'Work',
+				'singular_name'      => 'Work item',
+				'add_new_item'       => 'Add New Work item',
+				'edit_item'          => 'Edit Work item',
+				'new_item'           => 'New Work item',
+				'view_item'          => 'View Work item',
+				'search_items'       => 'Search Work',
+				'not_found'          => 'No work found',
+				'not_found_in_trash' => 'No work in trash',
+			),
+			'has_archive'     => false,
+			'public'          => true,
+			'show_ui'         => true,
+			'show_in_menu'    => true,
+			'show_in_rest'    => true,
+			'menu_position'   => 26,
+			'menu_icon'       => 'dashicons-portfolio',
+			'supports'        => array( 'title', 'editor', 'thumbnail', 'excerpt' ),
+			'capability_type' => 'post',
+			'map_meta_cap'    => true,
+			'rewrite'         => array(
+				'slug'       => 'work',
+				'with_front' => false,
+			),
+		)
+	);
+
 }
 add_action( 'init', 'cb_titch2026_register_post_types' );
 

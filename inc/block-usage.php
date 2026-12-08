@@ -25,7 +25,7 @@ function cb_titch2026_block_usage_table_shortcode() {
 	}
 
 	// Block names are the directory name under blocks/ — matches the
-	// "name" registered from each block.json (theme-namespace/{slug}).
+	// "name" registered from each block.json (cb/{slug}).
 	$block_names = array();
 	foreach ( $block_files as $file ) {
 		$block_names[] = basename( dirname( $file ) );
@@ -39,11 +39,10 @@ function cb_titch2026_block_usage_table_shortcode() {
 		)
 	);
 
-	$usage_map  = array_fill_keys( $block_names, array() );
-	$theme_slug = wp_get_theme()->get( 'TextDomain' );
+	$usage_map = array_fill_keys( $block_names, array() );
 
 	foreach ( $posts as $post ) {
-		preg_match_all( '/<!-- wp:' . preg_quote( $theme_slug, '/' ) . '\/([a-z0-9-]+)\s/', $post->post_content, $matches );
+		preg_match_all( '/<!-- wp:cb\/([a-z0-9-]+)\s/', $post->post_content, $matches );
 
 		if ( empty( $matches[1] ) ) {
 			continue;

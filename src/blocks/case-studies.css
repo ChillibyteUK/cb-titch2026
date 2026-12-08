@@ -1,0 +1,218 @@
+/* Case study cards: toned monochrome featured image under a pink gradient that
+   rises from the bottom to carry the text; hover or focus grows the gradient
+   up the card (the image stays monochrome beneath it). A scroll-snap track: three across on desktop (a plain row for
+   three or fewer, a slider for more), one at a time on narrow screens. Dots are
+   added by src/js/case-studies.js whenever the track scrolls. */
+/* Registered so the gradient's stops can transition. */
+@property --cs-solid {
+	syntax: "<percentage>";
+	inherits: false;
+	initial-value: 28%;
+}
+
+@property --cs-fade {
+	syntax: "<percentage>";
+	inherits: false;
+	initial-value: 78%;
+}
+
+.case-studies {
+	--cs-hl: var(--col-pink);
+	--gap: var(--space-4);
+	padding-block: var(--space-6);
+
+	&.is-dark {
+		--cs-hl: var(--col-pink-light);
+	}
+
+	& .case-studies__title {
+		margin-bottom: var(--space-3);
+		font-size: var(--fs-h2);
+		font-weight: var(--fw-700);
+		text-align: center;
+		text-wrap: balance;
+
+		& .hl {
+			color: var(--cs-hl);
+		}
+	}
+
+	& .case-studies__intro {
+		max-width: 48rem;
+		margin: 0 auto var(--space-5);
+		font-size: var(--fs-lede);
+		text-align: center;
+		text-wrap: pretty;
+	}
+
+	& .case-studies__track {
+		display: flex;
+		gap: var(--gap);
+		margin: 0;
+		padding: 0 0 var(--space-2);
+		list-style: none;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+	}
+
+	& .case-card {
+		position: relative;
+		flex: 0 0 82%;
+		aspect-ratio: 4 / 5;
+		overflow: hidden;
+		border-radius: 1rem;
+		background-color: var(--col-navy);
+		color: var(--col-cream);
+		scroll-snap-align: start;
+
+		@media (min-width: 992px) {
+			flex-basis: calc((100% - 2 * var(--gap)) / 3);
+		}
+	}
+
+	/* Luminosity blend over the navy card = a navy-toned monochrome image. */
+	& .case-card__image {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		mix-blend-mode: luminosity;
+	}
+
+	/* The pink rises from the bottom edge and carries the text. */
+	& .case-card::before {
+		content: "";
+		position: absolute;
+		z-index: 1;
+		inset: 0;
+		pointer-events: none; /* the link underneath takes the click */
+		background: linear-gradient(to top, var(--col-pink) var(--cs-solid), transparent var(--cs-fade));
+		transition: --cs-solid 0.6s ease, --cs-fade 0.6s ease;
+	}
+
+	/* The whole card is the link; "Read more" is wayfinding only. */
+	& .case-card__link {
+		position: absolute;
+		inset: 0;
+		display: block;
+		color: inherit;
+		text-decoration: none;
+
+		&:focus-visible {
+			outline: 3px solid var(--col-lime);
+			outline-offset: -6px;
+		}
+	}
+
+	& .case-card__body {
+		position: absolute;
+		z-index: 2;
+		inset: auto 0 0;
+		display: grid;
+		justify-items: start;
+		gap: var(--space-2);
+		padding: var(--space-4);
+	}
+
+	& .case-card__title {
+		display: block;
+		font-size: var(--fs-h4);
+		font-weight: var(--fw-700);
+	}
+
+	& .case-card__text {
+		display: block;
+		font-size: var(--fs-base);
+		text-wrap: pretty;
+	}
+
+	& .case-card__more {
+		color: var(--col-lime);
+		font-weight: var(--fw-700);
+	}
+
+	& .case-card__link:hover .case-card__more,
+	& .case-card__link:focus-visible .case-card__more {
+		text-decoration: underline;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		/* The excerpt waits until hover or focus, then fades in (the title
+		   makes room for it). Touch devices just show it. */
+		& .case-card__text {
+			max-height: 0;
+			overflow: hidden;
+			opacity: 0;
+			transition: max-height 0.5s ease, opacity 0.4s ease;
+		}
+
+		& .case-card:hover .case-card__text,
+		& .case-card:focus-within .case-card__text {
+			max-height: 12rem;
+			opacity: 1;
+		}
+
+		& .case-card:hover::before,
+		& .case-card:focus-within::before {
+			--cs-solid: 60%;
+			--cs-fade: 120%;
+		}
+	}
+
+	/* Three or fewer on desktop: a plain row, no scrolling and no dots. */
+	&:not(.case-studies--slides) .case-studies__track {
+		@media (min-width: 992px) {
+			overflow: visible;
+		}
+	}
+
+	& .case-studies__dots {
+		display: flex;
+		justify-content: center;
+		gap: var(--space-2);
+		margin-top: var(--space-3);
+
+		&[hidden] {
+			display: none;
+		}
+
+		& button {
+			width: 0.75rem;
+			height: 0.75rem;
+			padding: 0;
+			border: 2px solid currentColor;
+			border-radius: 50%;
+			background: transparent;
+			color: inherit;
+			cursor: pointer;
+
+			&[aria-current="true"] {
+				border-color: var(--cs-hl);
+				background-color: var(--cs-hl);
+			}
+
+			&:focus-visible {
+				outline: 3px solid var(--cs-hl);
+				outline-offset: 3px;
+			}
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.case-studies .case-card::before,
+	.case-studies .case-card__text {
+		transition: none;
+	}
+
+	.case-studies .case-studies__track {
+		scroll-behavior: auto;
+	}
+}

@@ -94,11 +94,11 @@ Standing behaviour every project gets, no setup needed:
   text/email/url, textarea, `code`, checkbox, `richtext`, `gallery`
   (drag-reorderable; `cb_titch2026_get_gallery_setting()` returns IDs) and
   `repeater` (text, image and file sub-fields;
-  `cb_titch2026_get_repeater_setting()`). The `example_gallery` /
-  `example_repeater` fields are demos — rename or replace them.
+  `cb_titch2026_get_repeater_setting()`). The Navigation tab's dropdown
+  features use the repeater.
 - **Head output** (`inc/head-tags.php`) — preloads every `fonts/*.woff2`,
-  GA/GTM for logged-out visitors only, Google/Bing verification tags, and
-  custom head/body scripts from the settings page.
+  GA/GTM for logged-out visitors only, and Google/Bing
+  verification tags.
 - **Shortcodes** — `[contact_phone]` / `[contact_email]` (from the settings
   page, with `class` and `text` attributes), `[social_icons]` (blank URLs
   hide their icon), `[cb_toc]` (table of contents from the post's h2s, ids

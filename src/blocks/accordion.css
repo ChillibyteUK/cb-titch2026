@@ -1,0 +1,131 @@
+/* Title and button on the left, accordion on the right, full-width background
+   (navy by default; any palette colour works). Tone classes keep every colour
+   AA-legible: pink-light on dark backgrounds, pink on light ones. */
+.accordion {
+	--acc-fg: var(--col-cream);
+	--acc-heading: var(--col-pink-light);
+	--acc-chevron: var(--col-lime);
+	padding-block: var(--space-6);
+	color: var(--acc-fg);
+
+	&.is-light {
+		--acc-fg: var(--col-navy-dark);
+		--acc-heading: var(--col-pink);
+		--acc-chevron: var(--col-navy);
+	}
+
+	& .accordion__inner {
+		display: grid;
+		gap: var(--space-5);
+		align-items: start;
+
+		@media (min-width: 992px) {
+			grid-template-columns: 5fr 6fr;
+			gap: var(--space-6);
+		}
+	}
+
+	& .accordion__title {
+		margin-bottom: var(--space-4);
+		font-size: var(--fs-h2);
+		font-weight: var(--fw-700);
+		text-wrap: pretty;
+
+		& .hl {
+			color: var(--acc-heading);
+		}
+	}
+
+	/* Outline pill: accent border, hover fills. */
+	& .btn {
+		padding: var(--space-2) var(--space-4);
+		border: 2px solid var(--acc-heading);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--acc-chevron);
+		font-weight: var(--fw-600);
+		transition: background-color var(--transition), color var(--transition);
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--acc-heading);
+			color: var(--col-navy-dark);
+		}
+	}
+
+	& .btn .hl {
+		color: var(--acc-heading);
+	}
+
+	& .btn:hover .hl,
+	& .btn:focus-visible .hl {
+		color: inherit; /* the hover fill is the accent colour itself */
+	}
+
+	&.is-light .btn:hover,
+	&.is-light .btn:focus-visible {
+		color: var(--col-cream);
+	}
+
+	& .accordion__item {
+		border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+
+		&:first-child {
+			border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+		}
+
+		& summary {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--space-3);
+			padding-block: var(--space-3);
+			color: var(--acc-heading);
+			font-size: var(--fs-h4);
+			font-weight: var(--fw-700);
+			list-style: none;
+			cursor: pointer;
+
+			&::-webkit-details-marker {
+				display: none;
+			}
+
+			&::after {
+				content: "";
+				flex: none;
+				width: 0.6em;
+				height: 0.6em;
+				margin-bottom: 0.2em;
+				border-right: 3px solid var(--acc-chevron);
+				border-bottom: 3px solid var(--acc-chevron);
+				transform: rotate(45deg);
+				transition: transform var(--transition);
+			}
+
+			&:focus-visible {
+				outline: 3px solid var(--acc-chevron);
+				outline-offset: 2px;
+			}
+		}
+
+		&[open] summary::after {
+			margin-bottom: 0;
+			margin-top: 0.2em;
+			transform: rotate(-135deg);
+		}
+	}
+
+	& .accordion__content {
+		padding-bottom: var(--space-4);
+
+		& > * + * {
+			margin-top: var(--space-3);
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.accordion .accordion__item summary::after {
+		transition: none;
+	}
+}

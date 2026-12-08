@@ -121,3 +121,39 @@ function cb_titch2026_enqueue_lede_format() {
 	);
 }
 add_action( 'enqueue_block_editor_assets', 'cb_titch2026_enqueue_lede_format' );
+
+/**
+ * Hand the SVG library (img/icons/*.svg) to the block editor as
+ * window.cbTitch2026Svgs = { slug: 'Label' }, so blocks can offer an SVG picker.
+ *
+ * @return void
+ */
+function cb_titch2026_localize_svg_choices() {
+	wp_add_inline_script(
+		'wp-blocks',
+		'window.cbTitch2026Svgs = ' . wp_json_encode( (object) get_icon_choices() ) . ';',
+		'after'
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'cb_titch2026_localize_svg_choices' );
+
+/**
+ * Hand the SVG animations (img/animations/*.svg) and the theme.json palette
+ * to the block editor, for select fields.
+ *
+ * @return void
+ */
+function cb_titch2026_localize_animation_and_colour_choices() {
+	$colours = array();
+	foreach ( (array) wp_get_global_settings( array( 'color', 'palette', 'theme' ) ) as $colour ) {
+		$colours[ $colour['slug'] ] = $colour['name'];
+	}
+
+	wp_add_inline_script(
+		'wp-blocks',
+		'window.cbTitch2026Animations = ' . wp_json_encode( (object) cb_titch2026_animation_choices() ) . ';' .
+		'window.cbTitch2026Colours = ' . wp_json_encode( (object) $colours ) . ';',
+		'after'
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'cb_titch2026_localize_animation_and_colour_choices' );

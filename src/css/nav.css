@@ -3,7 +3,18 @@
  * src/build/tokens.config.js. CSS custom properties can't be read inside an
  * @media condition, so this number is hand-kept in sync with that file —
  * if you change the "lg" breakpoint there, update it here too.
+ *
+ * Colours: the header is pink with white text (5.3:1). The dropdown panel is
+ * navy (feature zone, white text 15:1) beside white (list zone, navy text).
  */
+
+#masthead {
+	--header-bg: var(--col-pink);
+	--header-fg: var(--col-cream);
+
+	background-color: var(--header-bg);
+	color: var(--header-fg);
+}
 
 .navbar {
 	position: relative;
@@ -14,90 +25,354 @@
 }
 
 .navbar-brand {
+	display: inline-flex;
+	align-items: center;
+	color: var(--header-fg);
 	font-weight: var(--fw-700);
 	text-decoration: none;
-	color: var(--col-body);
+
+	& svg,
+	& img {
+		display: block;
+		width: auto;
+		height: 2rem;
+	}
+
+	&:focus-visible {
+		outline: 3px solid var(--col-cream);
+		outline-offset: 4px;
+	}
 }
 
 .navbar-toggler {
 	display: inline-flex;
 	align-items: center;
-	gap: var(--space-1);
-	padding: var(--space-1) var(--space-2);
-	border: 1px solid var(--col-grey-300);
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border: 2px solid currentColor;
 	border-radius: var(--radius-sm);
 	background: none;
+	color: inherit;
 	cursor: pointer;
+
+	&:focus-visible {
+		outline: 3px solid var(--col-cream);
+		outline-offset: 2px;
+	}
 }
 
 .navbar-collapse {
 	display: none;
 }
 
-/* Overlays the page rather than pushing content down — positioned against
-   .navbar (position: relative above), not in normal document flow. */
+/* Mobile: the menu overlays the page under the header, scrolling if tall. */
 .navbar-collapse.is-open {
 	display: block;
 	position: absolute;
 	top: 100%;
 	left: 0;
 	right: 0;
-	background-color: var(--col-body-bg);
-	border-top: 1px solid var(--col-grey-300);
-	box-shadow: var(--shadow-lg);
+	max-height: calc(100dvh - var(--nav-height));
 	padding: var(--space-3);
-	max-height: calc(100vh - 100%);
 	overflow-y: auto;
+	background-color: var(--col-navy);
+	color: var(--col-cream);
+	box-shadow: var(--shadow-lg);
 	z-index: 20;
 }
 
 .navbar-nav {
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-2);
+	gap: var(--space-1);
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.nav-link {
-	display: block;
-	text-decoration: none;
-	color: var(--col-body);
-	padding: var(--space-1) 0;
+.nav-item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+}
 
-	&.active,
-	&[aria-current="page"] {
-		font-weight: var(--fw-600);
+.nav-link {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	flex: 1 1 auto;
+	padding: var(--space-2) 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-weight: var(--fw-600);
+	text-decoration: none;
+	cursor: pointer;
+
+	&.active:not(.nav-cta),
+	&[aria-current="page"]:not(.nav-cta) {
+		font-weight: var(--fw-700);
+	}
+
+	transition: color var(--transition);
+
+	&:hover:not(.nav-cta) {
+		color: var(--col-lime);
+	}
+
+	&:focus-visible {
+		outline: 3px solid var(--col-cream);
+		outline-offset: 2px;
 	}
 }
 
-/* Submenus — nested, always visible on mobile; shown via click as a
-   floating panel from "lg" up. */
-.dropdown-menu {
-	list-style: none;
-	margin: var(--space-1) 0 var(--space-1) var(--space-3);
-	padding: 0;
-	display: none;
-}
+/*
+ * No layout shift when a link goes bold: the label carries a hidden,
+ * zero-height copy of itself (::after, from data-text) set in the bold
+ * weight, which props the label's width open at the bold width in every
+ * state. Without it the whole nav would nudge sideways on the active page.
+ */
+.nav-link__label {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
 
-.dropdown-menu.is-open {
-	display: block;
+	&::after {
+		content: attr(data-text);
+		height: 0;
+		overflow: hidden;
+		visibility: hidden;
+		font-weight: var(--fw-700);
+		pointer-events: none;
+		user-select: none;
+	}
 }
 
 .dropdown-toggle {
-	display: flex;
+	display: inline-flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: var(--space-1);
-	width: 100%;
+	justify-content: center;
+	min-width: 2.75rem;
+	min-height: 2.75rem;
 	border: 0;
 	background: none;
-	font-family: inherit;
-	font-size: inherit;
-	line-height: inherit;
-	text-align: inherit;
+	color: inherit;
+	font: inherit;
 	cursor: pointer;
+
+	&:focus-visible {
+		outline: 3px solid var(--col-cream);
+		outline-offset: 2px;
+	}
+
+	.nav-item > &:hover {
+		color: var(--col-lime);
+	}
+
+	&[aria-expanded="true"] .dropdown-toggle__icon {
+		transform: rotate(180deg);
+	}
+}
+
+/* A parent with no page of its own: the label itself is the toggle. */
+.dropdown-toggle.nav-link--label {
+	flex: 1 1 auto;
+	justify-content: flex-start;
+	gap: var(--space-2);
+	padding: var(--space-2) 0;
+	font-weight: var(--fw-600);
+}
+
+.dropdown-toggle__icon {
+	transition: transform var(--transition);
+}
+
+/*
+ * "Talk to Titch": a squared (not pill) outline button in white with a white
+ * speech bubble overlapping its right edge — bigger than the button so it
+ * pokes out above and below, tail bottom-right.
+ */
+.nav-cta {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	flex: none;
+	margin-right: 3.25rem; /* room for the overhanging speech bubble */
+	font-weight: var(--fw-600);
+	text-decoration: none;
+	padding: var(--space-2) calc(var(--space-4) + 1rem) var(--space-2) var(--space-4);
+	border: 2px solid var(--col-cream);
+	border-radius: 0.7rem;
+	color: var(--col-cream);
+
+	transition: border-color var(--transition), color var(--transition);
+
+	/* Hover: border and text turn lime, bubble follows — no fill change. */
+	&:hover:not(.active, [aria-current="page"]),
+	&:focus-visible:not(.active, [aria-current="page"]) {
+		border-color: var(--col-lime);
+		color: var(--col-lime);
+
+		& .nav-cta__bubble {
+			color: var(--col-lime);
+		}
+	}
+
+	&.active,
+	&[aria-current="page"] {
+		text-decoration: none;
+		background-color: var(--col-cream);
+		color: var(--col-pink);
+	}
+
+	& .nav-cta__bubble {
+		transition: color var(--transition);
+		position: absolute;
+		top: -0.4rem;
+		right: -3.2rem;
+		width: 4.6rem;
+		height: auto;
+		color: var(--col-cream);
+		overflow: visible;
+		transform: scaleX(-1);
+		pointer-events: none;
+	}
+
+	/* Current page: the button fills white, so the (still white) bubble gets a
+	   pink outline to stay distinct where the two overlap. */
+	&.active .nav-cta__bubble,
+	&[aria-current="page"] .nav-cta__bubble {
+		& path {
+			stroke: var(--col-pink);
+			stroke-width: 2;
+			stroke-linejoin: round;
+		}
+	}
+}
+
+.nav-item--cta {
+	margin-top: var(--space-3);
+}
+
+/* Dropdown panel — stacked on mobile, hidden until opened. */
+.dropdown-menu {
+	display: none;
+	flex-basis: 100%;
+	margin-block: var(--space-2) var(--space-3);
+	background-color: var(--col-white);
+	color: var(--col-navy);
+
+	&.is-open {
+		display: block;
+	}
+}
+
+.mega__feature {
+	padding: var(--space-4);
+	background-color: var(--col-navy);
+	color: var(--col-cream);
+
+}
+
+.mega__headline {
+	margin-bottom: var(--space-4);
+	color: var(--col-lime);
+	font-size: var(--fs-h3);
+	font-weight: var(--fw-700);
+	line-height: var(--line-height-heading);
+}
+
+.mega__headline-line {
+	display: block;
+}
+
+/* Two-line headlines with no blurb (About) get a little air between lines. */
+.mega__headline-line + .mega__headline-line {
+	margin-top: var(--space-2);
+}
+
+.mega__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}
+
+.mega__blurb {
+	margin-bottom: var(--space-4);
+	font-size: var(--fs-small);
+}
+
+.mega__list {
+	margin: 0;
+	padding: var(--space-3) var(--space-4);
+	list-style: none;
+}
+
+.mega__item a {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	padding: var(--space-2) 0;
+	color: var(--col-navy);
+	font-weight: var(--fw-600);
+	text-decoration: none;
+
+	&::before {
+		content: "";
+		flex: none;
+		width: 0.5em;
+		height: 0.5em;
+		border-top: 2px solid currentColor;
+		border-right: 2px solid currentColor;
+		transform: rotate(45deg);
+	}
+
+	&:hover,
+	&:focus-visible {
+		color: var(--col-pink);
+	}
+
+	&:focus-visible {
+		outline: 3px solid var(--col-navy);
+		outline-offset: 2px;
+	}
+}
+
+.mega__item.is-current a {
+	color: var(--col-pink);
+}
+
+/* Pill buttons in the panel */
+.btn.btn--pill {
+	padding: var(--space-2) var(--space-4);
+	border-radius: 999px;
+	border-color: var(--col-pink);
+	background-color: var(--col-pink);
+	color: var(--col-white);
+	font-weight: var(--fw-600);
+
+	&:hover {
+		background-color: var(--col-white);
+		color: var(--col-pink);
+	}
+
+	&:focus-visible {
+		outline: 3px solid var(--col-lime);
+		outline-offset: 2px;
+	}
+
+	&.btn--ghost {
+		border-color: var(--col-cream);
+		background-color: transparent;
+		color: var(--col-cream);
+
+		&:hover {
+			background-color: var(--col-cream);
+			color: var(--col-navy);
+		}
+	}
 }
 
 @media (min-width: 992px) {
@@ -111,33 +386,92 @@
 		position: static;
 		width: auto;
 		max-height: none;
+		padding: 0;
 		overflow-y: visible;
 		background: none;
-		border-top: 0;
+		color: inherit;
 		box-shadow: none;
-		padding: 0;
 	}
 
 	.navbar-nav {
 		flex-direction: row;
-		margin: 0;
+		align-items: center;
+		gap: var(--space-4);
 	}
 
+	.nav-item {
+		flex-wrap: nowrap;
+	}
+
+	.nav-link,
+	.dropdown-toggle.nav-link--label {
+		flex: none;
+	}
+
+	.nav-item--cta {
+		margin-top: 0;
+		margin-left: var(--space-2);
+	}
+
+	/* The panel hangs from the navbar (not each item), flush with its right
+	   edge; dropdown-menu.js sets --notch-x so the arrow points at the toggle. */
 	.dropdown {
-		position: relative;
+		position: static;
 	}
 
 	.dropdown-menu {
 		position: absolute;
 		top: 100%;
-		left: 0;
-		min-width: 10rem;
+		right: var(--container-padding);
+		width: min(48rem, calc(100vw - 2 * var(--container-padding)));
 		margin: 0;
-		padding: var(--space-2);
-		background-color: var(--col-body-bg);
-		border: 1px solid var(--col-grey-300);
-		border-radius: var(--radius-sm);
 		box-shadow: var(--shadow-lg);
 		z-index: 10;
+
+		&.is-open {
+			display: grid;
+			grid-template-columns: 1fr;
+		}
+
+		&:has(.mega__feature).is-open {
+			grid-template-columns: 6fr 5fr;
+		}
+
+		/* No feature zone: a short single list, not a wide panel. */
+		&:not(:has(.mega__feature)) {
+			width: min(20rem, calc(100vw - 2 * var(--container-padding)));
+		}
+
+		/* Arrow */
+		&::before {
+			content: "";
+			position: absolute;
+			bottom: 100%;
+			left: var(--notch-x, 50%);
+			width: 1rem;
+			height: 0.5rem;
+			margin-left: -0.5rem;
+			background-color: var(--col-white);
+			clip-path: polygon(50% 0, 100% 100%, 0 100%);
+		}
+
+		&:has(.mega__feature)::before {
+			background-color: var(--notch-colour, var(--col-white));
+		}
+	}
+
+	.mega__feature,
+	.mega__list {
+		padding: var(--space-5) var(--space-4);
+	}
+
+	.mega__list {
+		align-self: start;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dropdown-toggle__icon {
+		transition: none;
 	}
 }

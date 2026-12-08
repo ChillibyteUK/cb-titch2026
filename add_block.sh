@@ -186,8 +186,8 @@ cat > "${block_dir}/block.json" <<EOF
 {
 	"\$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "${theme_slug}/${block_kebab}",
-	"title": "${block_name}",
+	"name": "cb/${block_kebab}",
+	"title": "CB ${block_name}",
 	"category": "${theme_slug}",
 	"icon": "cover-image",
 	"attributes": {
@@ -410,7 +410,7 @@ done
   fi
   echo ""
   echo "	return ("
-  echo "		<EditorBlockShell blockProps={ blockProps } clientId={ clientId } title=\"${block_name}\" textDomain=\"${theme_slug}\">"
+  echo "		<EditorBlockShell blockProps={ blockProps } clientId={ clientId } title=\"CB ${block_name}\" textDomain=\"${theme_slug}\">"
   printf "%b" "$controls"
   echo "		</EditorBlockShell>"
   echo "	);"

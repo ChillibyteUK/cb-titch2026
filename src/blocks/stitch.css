@@ -1,0 +1,201 @@
+/* Three circles left; title, content and button right; a dotted stitch drawn
+   top to bottom behind them (see src/js/scroll-animate.js). */
+.stitch {
+	position: relative;
+	padding-block: var(--space-6);
+	overflow-x: clip;
+
+	/* On narrow screens the stitch comes in from the very top of the block, so
+	   the top padding moves onto the circles (the stitch's cell spans it). */
+	@media (max-width: 991.98px) {
+		padding-top: 0;
+	}
+
+	& .stitch__line {
+		position: absolute;
+		inset-block: calc(-1 * var(--space-6)); /* runs the full height of the section */
+		inset-inline: var(--container-padding); /* but stays inside the container */
+		z-index: 0;
+		width: calc(100% - 2 * var(--container-padding));
+		height: calc(100% + 2 * var(--space-6));
+		overflow: visible;
+		fill: none;
+		pointer-events: none;
+
+		/* On narrow screens the stitch lives in the circles' cell only (it would cross the text). */
+		@media (max-width: 991.98px) {
+			position: static;
+			grid-area: 1 / 1;
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	& .stitch__stroke {
+		stroke: currentColor;
+		stroke-width: 3;
+		stroke-dasharray: 18 11;
+		stroke-linecap: round;
+		vector-effect: non-scaling-stroke;
+	}
+
+	/* Mask path, in viewBox units; wide enough to cover the dashes at any stretch. */
+	& .stitch__reveal {
+		stroke: #fff;
+		stroke-width: 40;
+	}
+
+	& .stitch__inner {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		gap: var(--space-5);
+		align-items: center;
+
+		@media (min-width: 992px) {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	& .stitch__circles,
+	& .stitch__text {
+		position: relative;
+		z-index: 1;
+	}
+
+	/* Three circles that never overlap (centres at least one diameter apart). */
+	& .stitch__circles {
+		position: relative;
+		width: 100%;
+		max-width: min(22rem, 70%);
+		aspect-ratio: 1;
+
+		/* Centred on narrow screens, sharing a grid cell with the stitch. */
+		@media (max-width: 991.98px) {
+			grid-area: 1 / 1;
+			justify-self: center;
+			margin-top: var(--space-6);
+			max-width: 22rem;
+			translate: 6% 0; /* the cluster fills 88% of its box; this centres it visually */
+		}
+
+		/* Pushed across the column, so the stitch's left run has room beside it. */
+		@media (min-width: 992px) {
+			margin-left: 30%;
+		}
+	}
+
+	& .stitch__circle {
+		position: absolute;
+		display: grid;
+		place-items: center;
+		width: 44%;
+		aspect-ratio: 1;
+		margin: 0;
+		padding: var(--space-2);
+		border-radius: 50%;
+		font-size: var(--fs-base);
+		font-weight: var(--fw-700);
+		line-height: 1.25;
+		text-align: center;
+		animation: stitch-zoom 0.9s cubic-bezier(0.2, 0.8, 0.2, 1.2) 0.4s both;
+
+		&.stitch__circle--lime {
+			top: 0;
+			left: 36%;
+			border: 4px solid var(--col-lime);
+			background-color: var(--col-white);
+			color: var(--col-lime);
+		}
+
+		&.stitch__circle--pink {
+			top: 30%;
+			left: 0;
+			background-color: var(--col-pink);
+			color: var(--col-white);
+			animation-delay: 1.3s;
+		}
+
+		&.stitch__circle--navy {
+			top: 52%;
+			left: 44%;
+			background-color: var(--col-navy);
+			color: var(--col-cream);
+			animation-delay: 2.2s;
+		}
+	}
+
+	/* A white veil behind the text, fading out to the left and the top, so the
+	   stitch can run under it at full strength without hurting legibility.
+	   Padding and negative margin cancel, so the text itself does not move. */
+	& .stitch__text {
+		@media (min-width: 992px) {
+			margin-left: calc(-1 * var(--space-6));
+			margin-top: calc(-1 * var(--space-5));
+			padding: var(--space-5) var(--space-4) var(--space-4) var(--space-6);
+
+			&::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				z-index: -1;
+				background: rgb(255 255 255 / 0.88);
+				mask-image: linear-gradient(to right, transparent, #000 var(--space-6)), linear-gradient(to bottom, transparent, #000 var(--space-5));
+				mask-composite: intersect;
+			}
+		}
+	}
+
+	& .stitch__title {
+		margin-bottom: var(--space-4);
+		font-size: var(--fs-h2);
+		text-wrap: balance;
+
+		& .hl {
+			color: var(--col-pink);
+		}
+	}
+
+	& .stitch__content {
+		& > * + * {
+			margin-top: var(--space-3);
+		}
+	}
+
+	& .btn {
+		margin-top: var(--space-4);
+		padding: var(--space-2) var(--space-5);
+		border: 2px solid var(--col-navy);
+		border-radius: 999px;
+		background-color: transparent;
+		color: var(--col-navy);
+		font-size: var(--fs-btn-lg);
+		font-weight: var(--fw-700);
+		transition: background-color var(--transition), color var(--transition);
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--col-navy);
+			color: var(--col-cream);
+		}
+	}
+}
+
+/* With JS the circles wait for the block to scroll into view (see
+   src/js/scroll-animate.js), so the entrance is seen rather than missed. */
+.stitch.is-armed:not(.is-inview) .stitch__circle {
+	animation-play-state: paused;
+}
+
+@keyframes stitch-zoom {
+	from {
+		opacity: 0;
+		transform: scale(0.4);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stitch .stitch__circle {
+		animation: none;
+	}
+}

@@ -1,0 +1,35 @@
+/*
+ * Poppins (latin subset), three static weights only: 400 body, 600 buttons/UI,
+ * 700 headings. Files live in /fonts and are preloaded by inc/head-tags.php.
+ * Paths are relative to the compiled css/theme.css.
+ */
+
+@font-face {
+	font-display: swap;
+	font-family: "Poppins";
+	font-style: normal;
+	font-weight: 400;
+	src: url("../fonts/poppins-v24-latin-regular.woff2") format("woff2");
+}
+
+@font-face {
+	font-display: swap;
+	font-family: "Poppins";
+	font-style: normal;
+	font-weight: 600;
+	src: url("../fonts/poppins-v24-latin-600.woff2") format("woff2");
+}
+
+@font-face {
+	font-display: swap;
+	font-family: "Poppins";
+	font-style: normal;
+	font-weight: 700;
+	src: url("../fonts/poppins-v24-latin-700.woff2") format("woff2");
+}
+
+/* The editor's "Lede" format (blocks/_editor-formats) outputs this class. */
+.text-body-l-medium {
+	font-size: var(--fs-lede);
+	font-weight: var(--fw-600);
+}

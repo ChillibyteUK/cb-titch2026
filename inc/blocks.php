@@ -41,7 +41,7 @@ add_action( 'init', 'cb_titch2026_register_blocks' );
 function cb_titch2026_core_block_type_args( $args, $name ) {
 	$GLOBALS['cb_titch2026_original_block_categories'][ $name ] = isset( $args['category'] ) ? $args['category'] : '';
 
-	$theme_namespace = wp_get_theme()->get( 'TextDomain' ) . '/';
+	$theme_namespace = 'cb/';
 	$wrapped_blocks  = array( 'core/paragraph', 'core/heading', 'core/list', 'core/separator', 'core/buttons' );
 
 	// Blocks editors expect in their natural categories — exempt from the
@@ -310,3 +310,133 @@ function cb_titch2026_trim_trailing_empty_blocks( $content ) {
 	return serialize_blocks( $blocks );
 }
 add_filter( 'the_content', 'cb_titch2026_trim_trailing_empty_blocks', 8 );
+
+/**
+ * Render a call-to-action link as a button.
+ *
+ * @param string $text  Link text (falls back to the URL).
+ * @param string $url   Link URL; empty returns nothing.
+ * @param string $class Extra classes after .btn.
+ * @param bool   $blank Open in a new tab.
+ * @return string Escaped HTML, or an empty string.
+ */
+function cb_titch2026_cta( $text, $url, $class = '', $blank = false ) {
+	if ( ! $url ) {
+		return '';
+	}
+
+	return sprintf(
+		'<a class="btn %s" href="%s"%s>%s</a>',
+		esc_attr( $class ),
+		esc_url( $url ),
+		$blank ? ' target="_blank" rel="noopener"' : '',
+		$text ? cb_titch2026_highlight( $text ) : esc_html( $url )
+	);
+}
+
+/**
+ * Render a styled button: `contact` is the header's "Talk to Titch" button
+ * (squared outline with a speech bubble); any other style becomes a
+ * `btn--{style}` class on a .btn, styled by the calling block's CSS.
+ *
+ * @param string $text  Link text (falls back to the URL).
+ * @param string $url   Link URL; empty returns nothing.
+ * @param string $style contact, or a block-specific style slug (solid, outline, lime...).
+ * @return string Escaped HTML, or an empty string.
+ */
+function cb_titch2026_button( $text, $url, $style = 'solid' ) {
+	if ( ! $url ) {
+		return '';
+	}
+
+	$label = $text ? $text : $url;
+
+	if ( 'contact' === $style ) {
+		return sprintf(
+			'<a class="nav-cta" href="%s"><span>%s</span>%s</a>',
+			esc_url( $url ),
+			esc_html( $label ),
+			cb_titch2026_cta_bubble()
+		);
+	}
+
+	return cb_titch2026_cta( $label, $url, 'btn--' . sanitize_html_class( $style ) );
+}
+
+/**
+ * The "TC" from the Titch logo, as an SVG symbol for the hero pattern.
+ * Printed once per page; tiles reference it with <use href="#cb-tc">.
+ *
+ * @return string SVG markup (empty after the first call).
+ */
+function cb_titch2026_tc_symbol() {
+	static $printed = false;
+
+	if ( $printed ) {
+		return '';
+	}
+	$printed = true;
+
+	return '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="cb-tc" viewBox="79 0 127 67"><path d="M204.8673,31.3988c-.1484-.1356-.3463-.2062-.5658-.209l-20.6717.2288c-.2134,0-.4174.0819-.5597.2204-.1484.1412-.2287.3277-.2256.5226.1082,5.7182-1.7253,9.1564-6.128,11.4928-2.8351,1.5087-5.9424,1.777-8.9754.7854-3.0362-.9916-5.7941-3.2433-7.7635-6.3425l-.0959-.1469c-3.9173-6.1673-2.6094-12.8489,3.1073-15.8888,4.3285-2.2996,8.4622-2.0482,13.3936.8137.1824.1074.405.1413.6184.0932s.3957-.1751.5008-.3475l10.271-16.5922c.2133-.3418.0865-.7797-.2845-.986-7.7665-4.2575-20.1275-7.6929-34.9001.1526-4.3934,2.3308-8.119,5.348-11.0346,8.8541V2.9861c0-.4012-.3586-.7261-.7946-.7261h-60.2497c-.4421,0-.7946.3278-.7946.7261v16.8747c0,.4012.3587.7261.7946.7261h18.4147v42.0527c0,.4011.3587.726.7946.726h21.825c.4421,0,.7946-.3277.7946-.726V20.5869h15.0137c-.6246,1.3081-1.1594,2.6528-1.5799,4.04-2.4858,8.1421-1.1996,16.8069,3.6205,24.3925l.0958.1469c4.9067,7.7212,12.5743,13.0693,21.5838,15.061,2.6342.582,5.3117.8673,7.9892.8673,6.1341,0,12.2589-1.5114,17.7932-4.4496,12.2435-6.4979,18.3776-16.1685,18.2385-28.7348,0-.195-.0897-.3814-.2412-.5114H204.8673Z"/></symbol></svg>';
+}
+
+/**
+ * Escape a title and turn *asterisked* words into pink highlight spans.
+ *
+ * @param string $text Raw title text.
+ * @return string Escaped HTML.
+ */
+function cb_titch2026_highlight( $text ) {
+	return preg_replace( '/\*(.+?)\*/', '<span class="hl">$1</span>', esc_html( $text ) );
+}
+
+
+/**
+ * Theme palette from theme.json, slug => hex.
+ *
+ * @return array
+ */
+function cb_titch2026_palette() {
+	$palette = array();
+
+	foreach ( (array) wp_get_global_settings( array( 'color', 'palette', 'theme' ) ) as $colour ) {
+		$palette[ $colour['slug'] ] = $colour['color'];
+	}
+
+	return $palette;
+}
+
+/**
+ * Relative luminance of a #rrggbb colour (WCAG 2).
+ *
+ * @param string $hex Colour.
+ * @return float
+ */
+function cb_titch2026_luminance( $hex ) {
+	$hex = ltrim( $hex, '#' );
+	$rgb = array_map(
+		static function ( $c ) {
+			$c = hexdec( $c ) / 255;
+			return $c <= 0.03928 ? $c / 12.92 : pow( ( $c + 0.055 ) / 1.055, 2.4 );
+		},
+		str_split( substr( $hex, 0, 6 ), 2 )
+	);
+
+	return 0.2126 * $rgb[0] + 0.7152 * $rgb[1] + 0.0722 * $rgb[2];
+}
+
+/**
+ * Which text colour reads best on a palette colour: 'dark' backgrounds take
+ * cream text, 'light' backgrounds take navy-dark text (whichever has the
+ * higher WCAG contrast).
+ *
+ * @param string $hex Background colour.
+ * @return string 'dark' or 'light'.
+ */
+function cb_titch2026_background_tone( $hex ) {
+	$bg    = cb_titch2026_luminance( $hex ) + 0.05;
+	$cream = cb_titch2026_luminance( '#f4f6cc' ) + 0.05;
+	$ink   = cb_titch2026_luminance( '#001d34' ) + 0.05;
+
+	return ( $cream / $bg ) > ( $bg / $ink ) ? 'dark' : 'light';
+}

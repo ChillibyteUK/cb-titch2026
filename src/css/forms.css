@@ -53,6 +53,17 @@ select {
 	}
 }
 
+/* *Highlighted* words in a button label (see cb_titch2026_highlight()). Pink by
+   default; blocks override it where pink would not be legible on their button. */
+.btn .hl {
+	color: var(--col-pink);
+}
+
+.btn:hover .hl,
+.btn:focus-visible .hl {
+	color: var(--col-pink-light);
+}
+
 .btn,
 .gform_button,
 .wp-block-button__link {

@@ -1,0 +1,131 @@
+.hero {
+	position: relative;
+	display: grid;
+	min-height: min(80vh, 48rem);
+	align-items: center;
+	overflow: clip;
+	background-color: var(--col-pink);
+	color: var(--col-cream);
+
+	& > * {
+		grid-area: 1 / 1;
+	}
+
+	/* Out of flow: the pattern fills the hero but never sets its height. */
+	& .hero__pattern {
+		position: absolute;
+		inset: 0 0 0 auto;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		padding-top: 2rem;
+		pointer-events: none;
+		overflow: hidden;
+	}
+
+	/* Right-aligned rows of differing length make the jagged left edge. */
+	& .hero__row {
+		display: flex;
+		justify-content: flex-end;
+	}
+
+	/* Outline of the logo's TC; hero.js flashes it with .is-lit (random sparkles and a
+	   diagonal sweep), then it fades back. */
+	& .hero__tile {
+		display: block;
+		flex: none;
+		width: clamp(4.5rem, 7vw, 8rem);
+		height: auto;
+		fill: transparent;
+		stroke: color-mix(in srgb, var(--col-cream) 40%, transparent);
+		stroke-width: 1.5;
+		transition: fill 1.4s ease-out, stroke 1.4s ease-out; /* slow fade out */
+
+		&.is-lit {
+			fill: var(--col-cream);
+			stroke: var(--col-cream);
+			transition-duration: 0.2s; /* quick flash on */
+		}
+	}
+
+	/* CTA styles: the hero is always cream on pink. */
+	& .btn--solid,
+	& .btn--outline {
+		padding: var(--space-2) var(--space-4);
+		border: 2px solid var(--col-cream);
+		border-radius: 999px;
+		font-weight: var(--fw-600);
+	}
+
+	& .btn .hl {
+		color: inherit; /* pink on this pink block would vanish */
+	}
+
+	& .btn--solid {
+		background-color: var(--col-cream);
+		color: var(--col-pink);
+	}
+
+	& .btn--outline {
+		background-color: transparent;
+		color: var(--col-cream);
+	}
+
+	& .hero__inner {
+		position: relative;
+		z-index: 2;
+		padding-block: var(--space-6);
+	}
+
+	& .hero__title {
+		max-width: 14ch;
+		margin-bottom: var(--space-4);
+		font-size: var(--fs-banner);
+		font-weight: var(--fw-700);
+		white-space: pre-line; /* line breaks typed in the editor */
+	}
+
+	& .hero__intro {
+		max-width: 32ch;
+		margin-bottom: var(--space-4);
+		font-size: var(--fs-lede);
+		white-space: pre-line; /* line breaks typed in the editor */
+	}
+
+	/* Staggered reveal once the typewriter finishes (hero.js drops .is-typing). */
+	& .hero__intro,
+	& .hero__cta {
+		transition: opacity 0.6s ease, transform 0.6s ease;
+	}
+
+	& .hero__cta {
+		transition-delay: 0.3s;
+	}
+
+	&.is-typing .hero__intro,
+	&.is-typing .hero__cta {
+		opacity: 0;
+		transform: translateY(1rem);
+		transition: none; /* hide instantly; only the reveal animates */
+	}
+
+	& .btn {
+		border-color: var(--col-cream);
+		background-color: transparent;
+		color: var(--col-cream);
+		font-weight: var(--fw-600);
+	}
+}
+
+/* Below the nav breakpoint the pattern sits behind the text: knock it right back. */
+@media (max-width: 991px) {
+	.hero .hero__pattern {
+		opacity: 0.2;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero .hero__tile {
+		transition: none;
+	}
+}

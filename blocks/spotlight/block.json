@@ -10,10 +10,6 @@
 			"type": "string",
 			"default": ""
 		},
-		"body": {
-			"type": "string",
-			"default": ""
-		},
 		"items": {
 			"type": "string",
 			"default": ""

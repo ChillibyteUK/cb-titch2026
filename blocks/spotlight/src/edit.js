@@ -4,7 +4,7 @@ import { TextControl, TextareaControl } from '@wordpress/components';
 import EditorBlockShell from '../../_shared/EditorBlockShell';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
-	const { title, body, items } = attributes;
+	const { title, items } = attributes;
 	const blockProps = useBlockProps( { className: 'container cb-titch2026-editor-block' } );
 
 	return (
@@ -13,11 +13,6 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				label={ __( 'Title', 'cb-titch2026' ) }
 				value={ title }
 				onChange={ ( value ) => setAttributes( { title: value } ) }
-			/>
-			<TextareaControl
-				label={ __( 'Body', 'cb-titch2026' ) }
-				value={ body }
-				onChange={ ( value ) => setAttributes( { body: value } ) }
 			/>
 			<TextareaControl
 				label={ __( 'List', 'cb-titch2026' ) }

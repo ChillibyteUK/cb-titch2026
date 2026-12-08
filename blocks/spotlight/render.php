@@ -1,6 +1,6 @@
 <?php
 /**
- * Block template for Spotlight: title and body on the left, a large, slowly scrolling
+ * Block template for Spotlight: title on the left, a large, slowly scrolling
  * list on the right (one item per line of a textarea) that a cursor-following
  * spotlight lights up (src/js/spotlight.js).
  *
@@ -10,7 +10,6 @@
 defined( 'ABSPATH' ) || exit;
 
 $title = $attributes['title'] ?? '';
-$body  = $attributes['body'] ?? '';
 $items = array_values( array_filter( array_map( 'trim', preg_split( '/\R/', (string) ( $attributes['items'] ?? '' ) ) ), 'strlen' ) );
 
 if ( ! $title && ! $items ) {
@@ -36,9 +35,6 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'spotlight
 		<div class="spotlight__copy">
 			<?php if ( $title ) { ?>
 				<h2 class="spotlight__title"><?php echo esc_html( $title ); ?></h2>
-			<?php } ?>
-			<?php if ( $body ) { ?>
-				<div class="spotlight__body"><?php echo wp_kses_post( wpautop( $body ) ); ?></div>
 			<?php } ?>
 		</div>
 		<?php if ( $items ) { ?>

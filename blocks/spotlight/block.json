@@ -10,6 +10,18 @@
 			"type": "string",
 			"default": ""
 		},
+		"ctaText": {
+			"type": "string",
+			"default": ""
+		},
+		"ctaUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"ctaStyle": {
+			"type": "string",
+			"default": "lime"
+		},
 		"items": {
 			"type": "string",
 			"default": ""

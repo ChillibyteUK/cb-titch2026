@@ -1,0 +1,85 @@
+/* An SVG animation beside a title and content. The animation sits first on
+   mobile (stacked); on desktop it takes one half and is pulled out to run off
+   the page edge on its own side (the container is a size container, so
+   100vw - 100cqw is twice the gap between the page edge and the content). */
+.animation-text {
+	overflow: hidden;
+	padding-block: var(--space-6);
+
+	& .animation-text__inner {
+		display: grid;
+		gap: var(--space-4) var(--space-5);
+		align-items: center;
+		container-type: inline-size;
+	}
+
+	/* Stacked (tablet and below): smaller, and centred above the text. */
+	& .animation-text__visual {
+		width: min(100%, 20rem);
+		margin-inline: auto;
+		pointer-events: none;
+
+		& svg {
+			display: block;
+			width: 100%;
+			height: auto;
+			overflow: visible; /* bounce animations swing past the viewBox */
+		}
+	}
+
+	& .animation-text__title {
+		margin: 0 0 var(--space-3);
+		color: var(--col-navy);
+		font-size: var(--fs-h2);
+		text-wrap: balance;
+
+		& .hl {
+			color: var(--col-pink);
+		}
+	}
+
+	& .animation-text__content {
+		color: var(--col-navy);
+
+		& > * + * {
+			margin-top: var(--space-3);
+		}
+	}
+
+	@media (min-width: 992px) {
+		& .animation-text__inner {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		& .animation-text__visual {
+			/* Out to the page edge, and a little beyond. */
+			--bleed: calc((100vw - 100cqw) / 2 + 5rem);
+			margin-left: calc(-1 * var(--bleed));
+			margin-right: 0;
+			width: calc(100% + var(--bleed));
+
+			/* The artwork is capped in height (32rem, 958:698 artwork) and hugs the
+			   page edge, so on wide screens it still runs off it by the overshoot. */
+			display: flex;
+
+			& svg {
+				flex: none;
+				width: min(100%, 43.9rem);
+			}
+		}
+
+		&.animation-text--reverse {
+			& .animation-text__visual {
+				order: 2;
+				margin-left: 0;
+				margin-right: calc(-1 * var(--bleed));
+				justify-content: flex-end;
+			}
+		}
+	}
+}
+
+/* Hold the animation until the block is in view (scroll-animate.js). */
+.animation-text.is-armed:not(.is-inview) .animation-text__visual * {
+	animation-play-state: paused;
+}

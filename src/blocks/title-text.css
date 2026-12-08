@@ -106,6 +106,24 @@
 		}
 	}
 
+	/* The Contact CTA (nav button with speech bubble) is made for dark backgrounds;
+	   on this light block it goes navy with a pink bubble. */
+	& .nav-cta {
+		margin-top: var(--space-4);
+		border-color: var(--col-navy);
+		color: var(--col-navy);
+
+		& .nav-cta__bubble {
+			color: var(--col-pink);
+		}
+
+		&:hover,
+		&:focus-visible {
+			border-color: var(--col-pink);
+			color: var(--col-pink);
+		}
+	}
+
 	/* CTA styles (pills, as in the nav). Hover goes navy. */
 	& .btn {
 		margin-top: var(--space-4);

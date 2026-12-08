@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb/animation-text",
+	"title": "CB Animation Text",
+	"category": "cb-titch2026",
+	"icon": "align-pull-left",
+	"attributes": {
+		"animation": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"reverse": {
+			"type": "boolean",
+			"default": false
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": [
+			"full",
+			"wide"
+		]
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

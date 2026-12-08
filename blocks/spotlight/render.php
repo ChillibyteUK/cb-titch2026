@@ -9,7 +9,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$title = $attributes['title'] ?? '';
+$title     = $attributes['title'] ?? '';
+$cta_text  = $attributes['ctaText'] ?? '';
+$cta_url   = $attributes['ctaUrl'] ?? '';
+$cta_style = $attributes['ctaStyle'] ?? 'lime';
 $items = array_values( array_filter( array_map( 'trim', preg_split( '/\R/', (string) ( $attributes['items'] ?? '' ) ) ), 'strlen' ) );
 
 if ( ! $title && ! $items ) {
@@ -36,6 +39,7 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'spotlight
 			<?php if ( $title ) { ?>
 				<h2 class="spotlight__title"><?php echo esc_html( $title ); ?></h2>
 			<?php } ?>
+			<?php echo cb_titch2026_button( $cta_text, $cta_url, $cta_style ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
 		</div>
 		<?php if ( $items ) { ?>
 			<div class="spotlight__panel">

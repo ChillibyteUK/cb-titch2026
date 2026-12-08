@@ -667,6 +667,16 @@ ol {
 		overflow: visible;
 		transform: scaleX(-1);
 	}
+/* Hover: the bubble wobbles about the centre of its ellipse (not the centre
+	   of the viewBox, which sits lower because of the tail). */
+.nav-cta .nav-cta__bubble path {
+		transform-origin: 17px 12.2px;
+	}
+@media (prefers-reduced-motion: no-preference) {
+		.nav-cta:hover .nav-cta__bubble path,.nav-cta:focus-visible .nav-cta__bubble path {
+			animation: nav-cta-wobble 0.9s ease-in-out;
+		}
+	}
 /* Current page: the button fills white, so the (still white) bubble gets a
 	   pink outline to stay distinct where the two overlap. */
 :is(.nav-cta.active .nav-cta__bubble,.nav-cta[aria-current="page"] .nav-cta__bubble) path {
@@ -890,6 +900,28 @@ ol {
 @media (prefers-reduced-motion: reduce) {
 	.dropdown-toggle__icon {
 		transition: none;
+	}
+}
+
+@keyframes nav-cta-wobble {
+	15% {
+		transform: rotate(16deg);
+	}
+
+	35% {
+		transform: rotate(-12deg);
+	}
+
+	55% {
+		transform: rotate(8deg);
+	}
+
+	75% {
+		transform: rotate(-4deg);
+	}
+
+	100% {
+		transform: rotate(0);
 	}
 }
 
@@ -2288,6 +2320,82 @@ article h2[id] {
 	}
 }
 
+/* --- src/blocks/animation-text.css --- */
+/* An SVG animation beside a title and content. The animation sits first on
+   mobile (stacked); on desktop it takes one half and is pulled out to run off
+   the page edge on its own side (the container is a size container, so
+   100vw - 100cqw is twice the gap between the page edge and the content). */
+.animation-text {
+	overflow: hidden;
+	padding-block: var(--space-6);
+}
+.animation-text .animation-text__inner {
+		display: grid;
+		gap: var(--space-4) var(--space-5);
+		align-items: center;
+		container-type: inline-size;
+	}
+/* Stacked (tablet and below): smaller, and centred above the text. */
+.animation-text .animation-text__visual {
+		width: min(100%, 20rem);
+		margin-inline: auto;
+		pointer-events: none;
+	}
+:is(.animation-text .animation-text__visual) svg {
+			display: block;
+			width: 100%;
+			height: auto;
+			overflow: visible; /* bounce animations swing past the viewBox */
+		}
+.animation-text .animation-text__title {
+		margin: 0 0 var(--space-3);
+		color: var(--col-navy);
+		font-size: var(--fs-h2);
+		text-wrap: balance;
+	}
+:is(.animation-text .animation-text__title) .hl {
+			color: var(--col-pink);
+		}
+.animation-text .animation-text__content {
+		color: var(--col-navy);
+	}
+:is(.animation-text .animation-text__content) > * + * {
+			margin-top: var(--space-3);
+		}
+@media (min-width: 992px) {
+		.animation-text .animation-text__inner {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.animation-text .animation-text__visual {
+			/* Out to the page edge, and a little beyond. */
+			--bleed: calc((100vw - 100cqw) / 2 + 5rem);
+			margin-left: calc(-1 * var(--bleed));
+			margin-right: 0;
+			width: calc(100% + var(--bleed));
+
+			/* The artwork is capped in height (32rem, 958:698 artwork) and hugs the
+			   page edge, so on wide screens it still runs off it by the overshoot. */
+			display: flex;
+		}
+
+			:is(.animation-text .animation-text__visual) svg {
+				flex: none;
+				width: min(100%, 43.9rem);
+			}
+			.animation-text.animation-text--reverse .animation-text__visual {
+				order: 2;
+				margin-left: 0;
+				margin-right: calc(-1 * var(--bleed));
+				justify-content: flex-end;
+			}
+	}
+
+/* Hold the animation until the block is in view (scroll-animate.js). */
+.animation-text.is-armed:not(.is-inview) .animation-text__visual * {
+	animation-play-state: paused;
+}
+
 /* --- src/blocks/cards.css --- */
 /* White cards on a coloured band (pink by default; any palette colour works).
    The cards stay white with navy text, so only the section title adapts. */
@@ -3171,6 +3279,46 @@ article h2[id] {
 		text-wrap: balance;
 		font-size: var(--fs-h2);
 	}
+/* CTA, on navy. Hover flips to cream. */
+.spotlight .btn {
+		margin-top: var(--space-5);
+		padding: var(--space-2) var(--space-4);
+		border: 2px solid var(--col-cream);
+		border-radius: 999px;
+		font-weight: var(--fw-600);
+		transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+	}
+:is(.spotlight .btn):hover,:is(.spotlight .btn):focus-visible {
+			border-color: var(--col-cream);
+			background-color: var(--col-cream);
+			color: var(--col-navy);
+		}
+.spotlight .nav-cta {
+		margin-top: var(--space-5);
+	}
+.spotlight .btn .hl {
+		color: var(--col-pink-light); /* pink on navy: 4.6:1 */
+	}
+.spotlight .btn:is(:hover,:focus-visible) .hl {
+		color: var(--col-pink);
+	}
+.spotlight .btn--lime .hl,.spotlight .btn--pink .hl {
+		color: inherit;
+	}
+.spotlight .btn--lime {
+		border-color: var(--col-lime);
+		background-color: var(--col-lime);
+		color: var(--col-navy);
+	}
+.spotlight .btn--pink {
+		border-color: var(--col-pink);
+		background-color: var(--col-pink);
+		color: var(--col-cream);
+	}
+.spotlight .btn--outline {
+		background-color: transparent;
+		color: var(--col-cream);
+	}
 .spotlight .spotlight__panel {
 		--spotlight-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
 		position: relative;
@@ -3773,6 +3921,20 @@ article h2[id] {
 	}
 :is(.title-text .title-text__content) > * + * {
 			margin-top: var(--space-3);
+		}
+/* The Contact CTA (nav button with speech bubble) is made for dark backgrounds;
+	   on this light block it goes navy with a pink bubble. */
+.title-text .nav-cta {
+		margin-top: var(--space-4);
+		border-color: var(--col-navy);
+		color: var(--col-navy);
+	}
+:is(.title-text .nav-cta) .nav-cta__bubble {
+			color: var(--col-pink);
+		}
+:is(.title-text .nav-cta):hover,:is(.title-text .nav-cta):focus-visible {
+			border-color: var(--col-pink);
+			color: var(--col-pink);
 		}
 /* CTA styles (pills, as in the nav). Hover goes navy. */
 .title-text .btn {

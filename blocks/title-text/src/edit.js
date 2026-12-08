@@ -53,6 +53,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					{ label: __( 'Lime', 'cb-titch2026' ), value: 'lime' },
 					{ label: __( 'Pink', 'cb-titch2026' ), value: 'pink' },
 					{ label: __( 'Outline', 'cb-titch2026' ), value: 'outline' },
+					{ label: __( 'Contact', 'cb-titch2026' ), value: 'contact' },
 				] }
 				onChange={ ( value ) => setAttributes( { ctaStyle: value } ) }
 			/>

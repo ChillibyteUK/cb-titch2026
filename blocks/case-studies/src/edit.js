@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { useBlockProps } from '@wordpress/block-editor';
 import { TextControl, TextareaControl } from '@wordpress/components';
 import EditorBlockShell from '../../_shared/EditorBlockShell';
-import RepeaterField from '../../_shared/RepeaterField';
+import PostTypeMultiPicker from '../../_shared/PostTypeMultiPicker';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
 	const { title, intro, posts } = attributes;
@@ -21,15 +21,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				value={ intro }
 				onChange={ ( value ) => setAttributes( { intro: value } ) }
 			/>
-			<RepeaterField
-				label={ __( 'Case studies', 'cb-titch2026' ) }
-				layout="column"
+			<PostTypeMultiPicker
+				label={ __( 'Add a case study', 'cb-titch2026' ) }
+				postType="work"
 				value={ posts }
 				onChange={ ( value ) => setAttributes( { posts: value } ) }
-				emptyRow={ { post: 0 } }
-				fields={ [
-					{ name: 'post', label: __( 'Case study', 'cb-titch2026' ), type: 'post', postType: 'work' },
-				] }
+				help={ __( 'Shown in the order listed here.', 'cb-titch2026' ) }
 			/>
 		</EditorBlockShell>
 	);

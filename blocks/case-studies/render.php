@@ -11,16 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 $title = $attributes['title'] ?? '';
 $intro = $attributes['intro'] ?? '';
-$ids   = array_values(
-	array_filter(
-		array_map(
-			static function ( $row ) {
-				return (int) ( $row['post'] ?? 0 );
-			},
-			$attributes['posts'] ?? array()
-		)
-	)
-);
+$ids   = array_values( array_filter( array_map( 'absint', (array) ( $attributes['posts'] ?? array() ) ) ) );
 
 $studies = $ids
 	? get_posts(

@@ -485,3 +485,46 @@
 .cb-titch2026-editor-row--thirds {
 	grid-template-columns: repeat(3, 1fr);
 }
+
+/* PostTypeMultiPicker (blocks/_shared): the ordered list of chosen posts. */
+.cb-titch2026-multi-picker__list {
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.cb-titch2026-multi-picker__item {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+	padding: 4px 0 4px 8px;
+	border-bottom: 1px solid #ddd;
+}
+
+.cb-titch2026-multi-picker__title {
+	flex: 1;
+	min-width: 0;
+}
+
+/*
+ * ComboboxControl (PostTypePicker / PostTypeMultiPicker's
+ * search). Core draws the box on .components-combobox-control__suggestions-
+ * container, but the theme's own input style (dark outline, 48px) also lands
+ * on the input inside it, so the field showed as two boxes, one inside the
+ * other. Keep the themed input as the one visible box (it then matches the
+ * TextControls around it) and strip the container's own outline and padding.
+ */
+.cb-titch2026-editor-block .components-combobox-control__suggestions-container {
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.cb-titch2026-editor-block .components-combobox-control__suggestions-container .components-flex {
+	padding: 0;
+}
+
+.cb-titch2026-editor-block .components-combobox-control__input {
+	width: 100%;
+}

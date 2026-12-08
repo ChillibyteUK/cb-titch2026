@@ -34,6 +34,10 @@
 		"paddingBottom": {
 			"type": "boolean",
 			"default": true
+		},
+		"stitch": {
+			"type": "boolean",
+			"default": false
 		}
 	},
 	"supports": {

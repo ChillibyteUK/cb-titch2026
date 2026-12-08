@@ -412,7 +412,7 @@
 	  // view. The reveal path uses real user-unit lengths (no non-scaling-stroke:
 	  // browsers ignore pathLength normalisation and read dashes as screen pixels
 	  // with it).
-	  document.querySelectorAll('.stitch').forEach(block => {
+	  document.querySelectorAll('.stitch, .title-text--stitch').forEach(block => {
 	    const reveal = block.querySelector('.stitch__reveal');
 	    if (!reveal) return;
 	    block.classList.add('is-armed');

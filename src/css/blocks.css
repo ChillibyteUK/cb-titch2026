@@ -1545,7 +1545,80 @@
 		align-items: start;
 	}
 
+	/* Optional stitch line: spans the block top to bottom (the section's padding
+	   included) and is drawn once by scroll-animate.js (shared with the CB Stitch
+	   block). The block gets extra top and bottom padding to give the line room. */
+	&.title-text--stitch {
+		--tt-pt: calc(var(--space-6) * 1.6);
+		--tt-pb: calc(var(--space-6) * 1.6);
+		padding-block: var(--tt-pt) var(--tt-pb);
+
+		&.title-text--no-pt {
+			--tt-pt: 0px;
+		}
+
+		&.title-text--no-pb {
+			--tt-pb: 0px;
+		}
+
+		& .title-text__inner {
+			position: relative;
+		}
+
+		& .title-text__line {
+			position: absolute;
+			top: calc(-1 * var(--tt-pt));
+			left: var(--container-padding);
+			z-index: 0;
+			width: calc(100% - 2 * var(--container-padding));
+			height: calc(100% + var(--tt-pt) + var(--tt-pb));
+			overflow: visible;
+			fill: none;
+			pointer-events: none;
+		}
+
+		& .title-text__stroke {
+			stroke: var(--tt-line, var(--col-navy));
+			stroke-width: 3;
+			stroke-dasharray: 18 11;
+			stroke-linecap: round;
+			vector-effect: non-scaling-stroke;
+		}
+
+		/* Mask path, in viewBox units; wide enough to cover the dashes at any stretch. */
+		& .stitch__reveal {
+			stroke: #fff;
+			stroke-width: 40;
+		}
+
+		& .title-text__title,
+		& .title-text__body {
+			position: relative;
+			z-index: 1;
+		}
+
+		/* Stacked (mobile) the line can't avoid the text, so a veil sits behind it. */
+		@media (max-width: 991.98px) {
+			& .title-text__title,
+			& .title-text__body {
+				padding: var(--space-3);
+				margin: calc(-1 * var(--space-3));
+
+				&::before {
+					content: "";
+					position: absolute;
+					inset: 0;
+					z-index: -1;
+					background: color-mix(in srgb, var(--tt-veil, #fff) 88%, transparent);
+					mask-image: linear-gradient(to right, transparent, #000 var(--space-3)), linear-gradient(to bottom, transparent, #000 var(--space-3));
+					mask-composite: intersect;
+				}
+			}
+		}
+	}
+
 	& .title-text__title {
+		text-wrap: balance;
 		margin: 0;
 		color: var(--col-navy);
 		font-size: var(--fs-h2);

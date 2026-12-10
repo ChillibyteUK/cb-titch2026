@@ -392,6 +392,26 @@
 	}
 
 	/**
+	 * Pause/play button for the logo marquee (WCAG 2.2.2).
+	 */
+	function initMarquee() {
+	  document.querySelectorAll('.marquee').forEach(marquee => {
+	    const button = marquee.querySelector('.marquee__toggle');
+	    if (!button) {
+	      return;
+	    }
+	    const label = button.querySelector('.screen-reader-text');
+	    button.addEventListener('click', () => {
+	      const paused = marquee.classList.toggle('is-paused');
+	      button.setAttribute('aria-pressed', String(paused));
+	      if (label) {
+	        label.textContent = paused ? 'Play scrolling logos' : 'Pause scrolling logos';
+	      }
+	    });
+	  });
+	}
+
+	/**
 	 * Scroll-driven animation. CSS handles entrances (see src/blocks/*.css);
 	 * GSAP + ScrollTrigger (vendored, see inc/smooth-scroll.php) are used only
 	 * where CSS can't, e.g. drawing the stitch line as you scroll. Everything
@@ -461,6 +481,7 @@
 	  initTabs();
 	  initCaseStudies();
 	  initSpotlight();
+	  initMarquee();
 	  initScrollAnimate();
 	});
 

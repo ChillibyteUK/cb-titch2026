@@ -6,6 +6,7 @@ import { initHero } from './hero';
 import { initTabs } from './tabs';
 import { initCaseStudies } from './case-studies';
 import { initSpotlight } from './spotlight';
+import { initMarquee } from './marquee';
 import { initScrollAnimate } from './scroll-animate';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -17,5 +18,6 @@ document.addEventListener('DOMContentLoaded', () => {
 	initTabs();
 	initCaseStudies();
 	initSpotlight();
+	initMarquee();
 	initScrollAnimate();
 });

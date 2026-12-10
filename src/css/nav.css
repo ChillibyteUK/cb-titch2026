@@ -435,7 +435,7 @@
 		position: absolute;
 		top: 100%;
 		right: var(--container-padding);
-		width: min(48rem, calc(100vw - 2 * var(--container-padding)));
+		width: min(48rem, calc(100% - 2 * var(--container-padding)));
 		margin: 0;
 		box-shadow: var(--shadow-lg);
 		z-index: 10;
@@ -451,7 +451,7 @@
 
 		/* No feature zone: a short single list, not a wide panel. */
 		&:not(:has(.mega__feature)) {
-			width: min(20rem, calc(100vw - 2 * var(--container-padding)));
+			width: min(20rem, calc(100% - 2 * var(--container-padding)));
 		}
 
 		/* Arrow */

@@ -49,6 +49,11 @@ $render_logos = static function ( $logos ) {
 	<?php if ( $title ) { ?>
 		<h2 class="marquee__title container"><?php echo esc_html( $title ); ?></h2>
 	<?php } ?>
+	<button type="button" class="marquee__toggle" aria-pressed="false">
+		<span class="screen-reader-text"><?php esc_html_e( 'Pause scrolling logos', 'cb-titch2026' ); ?></span>
+		<svg class="marquee__icon marquee__icon--pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+		<svg class="marquee__icon marquee__icon--play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4l13 8-13 8z"/></svg>
+	</button>
 	<div class="marquee__track">
 		<ul class="marquee__list">
 			<?php $render_logos( $logos ); ?>

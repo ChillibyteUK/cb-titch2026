@@ -59,6 +59,7 @@ h6 {
 
 p {
 	margin: 0 0 var(--space-3);
+	text-wrap: pretty;
 }
 
 a {
@@ -173,4 +174,18 @@ ol {
 	clip-path: inset(50%);
 	white-space: nowrap;
 	border: 0;
+}
+
+/* Pressed state: buttons sink a pixel, everything else dims a touch. Cards that
+   lift on hover settle back down. */
+:is(.btn, .nav-cta, .gform_button, .wp-block-button__link, .wpcf7-submit, button):active {
+	transform: translateY(1px);
+}
+
+:is(a, summary, [role="tab"]):active {
+	opacity: 0.8;
+}
+
+:is(.service-card, .case-card, .cards__card):active {
+	transform: translateY(0);
 }

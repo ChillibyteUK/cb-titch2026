@@ -133,14 +133,19 @@
 		text-wrap: pretty;
 	}
 
+	/* Navy on lime: lime text on the pink gradient only reaches 3.2:1. */
 	& .case-card__more {
-		color: var(--col-lime);
+		padding: 0.15rem var(--space-3);
+		border-radius: 999px;
+		background-color: var(--col-lime);
+		color: var(--col-navy);
 		font-weight: var(--fw-700);
+		transition: background-color var(--transition);
 	}
 
 	& .case-card__link:hover .case-card__more,
 	& .case-card__link:focus-visible .case-card__more {
-		text-decoration: underline;
+		background-color: var(--col-cream);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
